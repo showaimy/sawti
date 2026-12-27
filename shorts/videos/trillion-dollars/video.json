@@ -1,0 +1,22 @@
+{
+  "id": "trillion-dollars",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.35,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 112, "root": 50 },
+  "beats": [
+    { "id": "million", "say": "This is [[$1 MILLION|one million dollars]].", "gap": 0.18 },
+    { "id": "waist", "say": "In [[$100 bills|hundred dollar bills]], it barely reaches your waist.", "gap": 0.45 },
+    { "id": "billion", "say": "[[$1 BILLION?|One billion?]]", "gap": 0.75 },
+    { "id": "tallest", "say": "Taller than the tallest building on Earth.", "gap": 0.5 },
+    { "id": "where", "say": "So where does [[$1 TRILLION|one trillion]] end?", "gap": 0.35 },
+    { "id": "clouds", "say": "Past the clouds.", "gap": 0.25 },
+    { "id": "space", "say": "Past the edge of space.", "gap": 0.25 },
+    { "id": "iss", "say": "More than twice as high as the Space Station.", "gap": 0.55 },
+    { "id": "debt", "say": "And the [[US national debt?|U.S. national debt?]]", "gap": 0.2 },
+    { "id": "forty", "say": "Almost [[$41 TRILLION.|forty one trillion.]]", "gap": 0.7 },
+    { "id": "wrap", "say": "Lay that stack down, and it wraps around the entire planet.", "gap": 0.75 },
+    { "id": "loop", "say": "And it all starts with this.", "gap": 0.1 }
+  ]
+}

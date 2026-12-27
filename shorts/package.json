@@ -1,0 +1,19 @@
+{
+  "name": "scaleshock-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns a script and a scene file into a finished YouTube Short, then uploads it on a schedule.",
+  "scripts": {
+    "build": "node engine/build.mjs",
+    "publish-due": "node engine/publish.mjs",
+    "stats": "node engine/stats.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@expo-google-fonts/archivo": "0.4.2",
+    "@expo-google-fonts/barlow-condensed": "0.4.1",
+    "@napi-rs/canvas": "1.2.1",
+    "three-globe": "2.45.7"
+  }
+}

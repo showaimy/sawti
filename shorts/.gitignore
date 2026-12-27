@@ -1,0 +1,7 @@
+node_modules/
+.models/
+.venv/
+build/
+build-cache/
+out/
+__pycache__/

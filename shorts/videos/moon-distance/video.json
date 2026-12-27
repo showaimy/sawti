@@ -1,0 +1,28 @@
+{
+  "id": "moon-distance",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.3,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 104, "root": 52 },
+  "beats": [
+    { "id": "lie", "say": "This picture is a lie.", "gap": 0.5 },
+    { "id": "close", "say": "The Moon isn't that close.", "gap": 0.3 },
+    { "id": "real", "say": "The real one is way,", "gap": 0.35 },
+    { "id": "way", "say": "way,", "gap": 0.55 },
+    { "id": "here", "say": "up here.", "gap": 0.6 },
+    { "id": "thirty", "say": "You could fit [[30 Earths|thirty Earths]] in that gap.", "gap": 1.0 },
+    { "id": "planets", "say": "Or, every other planet.", "gap": 0.4 },
+    { "id": "mercury", "say": "Mercury.", "gap": 0.12 },
+    { "id": "venus", "say": "Venus.", "gap": 0.12 },
+    { "id": "mars", "say": "Mars.", "gap": 0.16 },
+    { "id": "jupiter", "say": "Jupiter!", "gap": 0.2 },
+    { "id": "saturn", "say": "Saturn.", "gap": 0.14 },
+    { "id": "uranus", "say": "Uranus.", "gap": 0.12 },
+    { "id": "neptune", "say": "Neptune.", "gap": 0.3 },
+    { "id": "room", "say": "All of them. With room to spare.", "gap": 0.6 },
+    { "id": "light", "say": "Even light needs more than a second to cross it.", "gap": 1.75 },
+    { "id": "apollo", "say": "Apollo took three days.", "gap": 0.55 },
+    { "id": "loop", "say": "So next time you see this, remember:", "gap": 0.12 }
+  ]
+}

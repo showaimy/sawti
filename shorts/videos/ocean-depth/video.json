@@ -1,0 +1,20 @@
+{
+  "id": "ocean-depth",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.3,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 96, "root": 48 },
+  "beats": [
+    { "id": "sink", "say": "Let's sink the tallest building on Earth.", "gap": 0.75 },
+    { "id": "gone", "say": "Gone.", "gap": 0.4 },
+    { "id": "diver", "say": "The deepest scuba diver in history wouldn't even make it halfway down.", "gap": 0.4 },
+    { "id": "dark", "say": "Below this, the sunlight dies.", "gap": 0.5 },
+    { "id": "whale", "say": "Almost [[2 miles|two miles]] down, the deepest dive of any whale.", "gap": 0.45 },
+    { "id": "titanic", "say": "Then, the Titanic.", "gap": 0.6 },
+    { "id": "fish", "say": "[[5 miles|Five miles]] down, the deepest fish ever filmed.", "gap": 0.45 },
+    { "id": "everest", "say": "Drop in Mount Everest, and there's still a mile of water on top.", "gap": 0.6 },
+    { "id": "bottom", "say": "And at the very bottom, almost [[7 miles|seven miles]] down,", "gap": 0.35 },
+    { "id": "found", "say": "we found a plastic bag.", "gap": 1.3 }
+  ]
+}
