@@ -82,13 +82,15 @@ jobs:
         with:
           python: 'true'
           blender: ${{ matrix.video.blender }}
-      - name: Voice, sound and listening check
-        env:
-          D: ${{ matrix.video.dir }}
-        run: python engine/voice.py "$D" && node engine/cues.mjs "$D" && python engine/audio.py "$D" && python engine/listen.py "$D"
+      - name: Voice
+        run: python engine/voice.py "${{ matrix.video.dir }}"
       - name: Camera data
         if: matrix.video.blender
         run: python engine/blender.py "${{ matrix.video.dir }}" prepare
+      - name: Sound and listening check
+        env:
+          D: ${{ matrix.video.dir }}
+        run: node engine/cues.mjs "$D" && python engine/audio.py "$D" && python engine/listen.py "$D"
       - name: Render the 2D video
         if: '!matrix.video.blender'
         run: node engine/render.mjs "${{ matrix.video.dir }}" && node engine/check.mjs "${{ matrix.video.dir }}"
