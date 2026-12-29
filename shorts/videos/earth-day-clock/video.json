@@ -1,0 +1,18 @@
+{
+  "id": "earth-day-clock",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 104, "root": 50 },
+  "beats": [
+    { "id": "hook", "say": "Squeeze Earth's whole history into one day.", "gap": 0.35 },
+    { "id": "mid", "say": "Midnight: the Earth forms.", "gap": 0.4 },
+    { "id": "animals", "say": "Animals don't show up until about [[9 PM|nine p.m.]]", "gap": 0.4 },
+    { "id": "dino", "say": "Dinosaurs arrive near [[10:45 PM|a quarter to eleven]], and vanish at [[11:39 PM|eleven thirty-nine]].", "gap": 0.5 },
+    { "id": "humans", "say": "Humans? [[11:59:54 PM|Six seconds before midnight.]]", "gap": 0.5 },
+    { "id": "history", "say": "All of recorded history fits in the last tenth of a second.", "gap": 0.5 },
+    { "id": "kings", "say": "Every king, every war, every invention.", "gap": 0.6 },
+    { "id": "end", "say": "That's the whole day, so far.", "gap": 1.0 }
+  ]
+}
