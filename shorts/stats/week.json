@@ -1,0 +1,49 @@
+{
+  "from": "2026-12-29T11:31:00.316Z",
+  "to": "2026-12-29T11:31:00.316Z",
+  "fullWeek": false,
+  "published": 3,
+  "viewsThisWeek": 0,
+  "viewsOfNewVideos": 1255,
+  "totalVideos": 3,
+  "totalViews": 1255,
+  "likes": 16,
+  "comments": 0,
+  "subscribers": 0,
+  "newSubscribers": 0,
+  "videos": [
+    {
+      "id": "tvMucovjQU4",
+      "url": "https://youtube.com/shorts/tvMucovjQU4",
+      "title": "We Sank the Burj Khalifa in the Ocean. It Kept Going. #shorts",
+      "published": "2026-12-29T07:47:34Z",
+      "views": 259,
+      "likes": 1,
+      "comments": 0,
+      "gained": 0,
+      "isNew": true
+    },
+    {
+      "id": "9CMGc1VGxIo",
+      "url": "https://youtube.com/shorts/9CMGc1VGxIo",
+      "title": "Your Textbook Lied About the Moon #shorts",
+      "published": "2026-12-29T07:47:04Z",
+      "views": 210,
+      "likes": 5,
+      "comments": 0,
+      "gained": 0,
+      "isNew": true
+    },
+    {
+      "id": "1FQndVnv5bc",
+      "url": "https://youtube.com/shorts/1FQndVnv5bc",
+      "title": "How Tall Is $1 Trillion in $100 Bills? #shorts",
+      "published": "2026-12-29T07:46:25Z",
+      "views": 786,
+      "likes": 10,
+      "comments": 0,
+      "gained": 0,
+      "isNew": true
+    }
+  ]
+}
