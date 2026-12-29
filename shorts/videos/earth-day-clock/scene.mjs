@@ -169,8 +169,9 @@ export default async function ({ timing, beat }) {
     later = [];
     const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0A0716'); bg.addColorStop(0.6, '#150C26'); bg.addColorStop(1, '#0A0612');
     c.fillStyle = bg; c.fillRect(-40, -40, W + 80, H + 80);
-    c.save(); c.globalAlpha = 0.5; c.drawImage(stars, 0, 0); c.restore();
+    c.save(); c.globalAlpha = 0.5; { const ox = -((t * 14) % W), oy = -((t * 9) % H); for (const dx of [0, W]) for (const dy of [0, H]) c.drawImage(stars, ox + dx, oy + dy); } c.restore();
     c.translate(...K.shake(t, zin, 10, 0.4));
+    c.translate(11 * Math.sin(t * 1.1), 9 * Math.cos(t * 0.8)); // a slow drift keeps every hold alive
     dial(c, t);
     pins(c, t);
     handMarker(c, t);

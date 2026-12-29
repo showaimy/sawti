@@ -187,6 +187,7 @@ export default async function ({ timing, beat }) {
   function draw(c, t) {
     later = [];
     c.translate(...K.shake(t, b.deep.start + 2.1, 16));
+    c.translate(11 * Math.sin(t * 1.1), 9 * Math.cos(t * 0.8)); // a slow handheld drift keeps every hold alive
     sky(c, t);
     earth(c, t);
     rig(c, t);
