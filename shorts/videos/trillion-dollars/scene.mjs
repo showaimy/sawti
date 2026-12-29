@@ -28,7 +28,7 @@ export default async function ({ timing, beat }) {
   ]);
   const ground = (t) => kf(t, [[b.debt.start, 1300], [b.debt.end, 1000, 'inOut'], [b.forty.end, 1108, 'inOut'], [lay + 0.15, 1108], [lay + 1.7, 455, 'inOut'], [back, 440, 'linear'], [back + (T - back) * 0.62, 1300, 'inOut']]);
   let CX = 430, later = []; // both are set again for every moment in draw()
-  const label = (...a) => later.push(() => text(...a));
+  const label = (_c, ...a) => later.push((c) => text(c, ...a)); // drawn on the sharp overlay, never into the blurred pass
   const centre = (t) => kf(t, [[grow + 0.2, 418], [grow + 1.9, 560, 'inOut'], [back + 0.35, 575], [T - 0.12, 418, 'inOut']]);
   const wrapT = [lay + 0.35, b.wrap.end - 0.15];
 
@@ -235,7 +235,7 @@ export default async function ({ timing, beat }) {
   function overlay(c, t) {
     CX = centre(t);
     const s = scale(t), gy = ground(t), hM = height(t), top = gy - hM * s;
-    later.forEach((f) => f());
+    later.forEach((f) => f(c));
     // the question that keeps people watching
     const q = t < grow ? 1 - inv(grow - 0.25, grow, t) : inv(T - 0.3, T - 0.08, t);
     if (q > 0) {

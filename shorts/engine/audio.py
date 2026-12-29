@@ -256,8 +256,34 @@ def music(total, cfg):
     return out
 
 
+def peaking(x, f0, gain_db, q=1.0):
+    """RBJ peaking EQ biquad."""
+    a_ = 10 ** (gain_db / 40)
+    w = 2 * np.pi * f0 / SR
+    al = np.sin(w) / (2 * q)
+    b = np.array([1 + al * a_, -2 * np.cos(w), 1 - al * a_])
+    a = np.array([1 + al / a_, -2 * np.cos(w), 1 - al / a_])
+    return sosfilt(np.concatenate([b / a[0], a / a[0]])[None, :], x)
+
+
+def polish_voice(v):
+    """Broadcast chain: low cut, less mud, a little presence, gentle 3:1 compression."""
+    v = filt(v, 75, None, 2)
+    v = peaking(v, 260, -1.5, 0.9)
+    v = peaking(v, 4200, 1.8, 0.8)
+    step = 240
+    rms = np.sqrt(np.convolve(v**2, np.ones(step * 4) / (step * 4), "same") + 1e-12)
+    db = 20 * np.log10(rms)
+    thresh, ratio = -24.0, 3.0
+    over = np.maximum(0, db - thresh)
+    g = 10 ** (-(over - over / ratio) / 20)
+    g = np.convolve(g, np.ones(step) / step, "same")  # smooth so it never pumps
+    v = v * g
+    return v / (np.abs(v).max() + 1e-9) * 0.9
+
+
 def loudness(path):
-    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     return json.loads(log[log.rindex("{"):log.rindex("}") + 1])
 
 
@@ -267,7 +293,11 @@ def main():
     total = cues["duration"]
     n = int(round(total * SR))
     voice, _ = sf.read(build / "voice.wav")
+    if voice.ndim > 1:
+        voice = voice.mean(1)
     voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
+    raw_voice = voice.copy()
+    voice = polish_voice(voice) * (np.abs(raw_voice).max() / 0.9)
 
     dry, wet = np.zeros((n, 2)), np.zeros((n, 2))
     for c in cues["cues"]:
@@ -281,7 +311,8 @@ def main():
             wet[s:e] += x[: e - s] * WET[c["type"]]
     fx = dry + reverb(wet)
 
-    bed = music(total, cues["music"])
+    fit = lambda x: np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]  # int() vs round() can differ by a sample
+    bed, fx = fit(music(total, cues["music"])), fit(fx)
     # the bed steps back while someone is speaking
     e = np.abs(voice)
     step = 480
@@ -289,7 +320,15 @@ def main():
     speaking = np.convolve((e > 0.03).astype(float), np.ones(26) / 26, "same")
     duck = np.interp(np.arange(n), np.arange(len(speaking)) * step, np.clip(speaking * 1.3, 0, 1))
     gain = cues["music"].get("gain", 1.0)
-    mix = st(voice) * 0.92 / 1.414 * 1.25 + bed * gain * (0.62 - 0.33 * duck)[:, None] + fx * (0.8 - 0.28 * duck)[:, None]
+    # a breath of silence before every big hit, so it lands
+    hush = np.ones(n)
+    for c in cues["cues"]:
+        if c["type"] in ("impact", "stamp", "splash"):
+            s, e = int((c["t"] - 0.32) * SR), int(c["t"] * SR)
+            if 0 <= s < e <= n:
+                hush[s:e] = np.minimum(hush[s:e], np.cos(np.linspace(0, np.pi / 2, e - s)) ** 2 * 0.85 + 0.15)
+    # the bed drops about 12 dB under the voice and comes back in the gaps
+    mix = st(voice) * 0.92 / 1.414 * 1.25 + bed * gain * ((0.62 - 0.46 * duck) * hush)[:, None] + fx * (0.8 - 0.3 * duck)[:, None]
     fade = np.ones(n)
     fade[: int(0.004 * SR)] = np.linspace(0, 1, int(0.004 * SR))
     fade[-int(0.012 * SR):] = np.linspace(1, 0, int(0.012 * SR))
@@ -299,7 +338,7 @@ def main():
     sf.write(raw, mix.astype(np.float32), SR, subtype="PCM_24")
     m = loudness(raw)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
-                    f"loudnorm=I=-14:TP=-1.2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
+                    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true",
                     "-ar", str(SR), "-c:a", "pcm_s24le", str(build / "audio.wav")], check=True)
     raw.unlink()
     done = loudness(build / "audio.wav")

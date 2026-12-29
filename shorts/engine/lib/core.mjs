@@ -167,7 +167,7 @@ export function drawCaptions(c, t, chunks, { y = 1470, x = 560, size = 92, max =
 }
 
 // ---------- the tape measure ----------
-export const TAPE = 108, BRAND = 'SCALESHOCK';
+export const TAPE = 108, BRAND = 'SCALE VERTIGO';
 /**
  * The channel's signature: a yellow tape on the left that re-marks itself at any zoom.
  * dir 1: values grow upwards from y0. dir -1: values grow downwards (depth).
@@ -222,7 +222,8 @@ export function drawTape(c, { y0, scale, dir = 1, alpha = 1, unit = 'm', slide =
 }
 function tapeLabel(c, v, y, a, px, unit) {
   const big = unit === 'm' && v >= 1000, n = big ? v / 1000 : v;
-  const s = n >= 1 ? num(n) : String(+n.toPrecision(2));
+  // keep the decimals a close zoom needs, or 10.9 and 10.95 km would both read "11"
+  const s = n >= 1 ? n.toLocaleString('en-US', { maximumFractionDigits: 3 }) : String(+n.toPrecision(2));
   let size = lerp(30, 44, smooth(100, 500, px));
   while (width(c, s, 'B800', size) > 70) size -= 1;
   text(c, s, 8, y - 6, { font: 'B800', size, fill: '#151004', align: 'left', alpha: a });
