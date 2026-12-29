@@ -39,7 +39,9 @@ Learn the craft from `ocean-depth` and `trillion-dollars` (2D) and `water-ball` 
 4. **18 to 38 seconds**, 45 to 95 spoken words, simple English, short sentences.
 5. **Looks made, not generated.** Each video gets its own setting, palette, light and drawn subjects. Do not reskin the previous one. Subjects must be recognisable as silhouettes without their label.
 6. **Readable on a phone.** Nothing important above y 120, below y 1560 or right of x 1000 between y 900 and 1560 (YouTube's buttons). Labels never overlap each other, the captions or the tape. The picture always moves.
-7. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. No real private people, tragedies as entertainment, politics, medical advice or gore.
+7. **Show the thing.** Draw what the words name: say dinosaurs, show one. A chart, clock or bar with labels is not a video on its own, and the main picture changes at least every 3 seconds.
+8. **One number at a time.** A readout must agree with the voice and the caption. `kola-borehole` showed "DEPTH 6,200 m" (the camera's depth) while the voice said 12,262 m: hide a gauge whenever it is not the point.
+9. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. No real private people, tragedies as entertainment, politics, medical advice or gore.
 
 ## Topics
 
