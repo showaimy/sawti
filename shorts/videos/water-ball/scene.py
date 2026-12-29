@@ -129,24 +129,24 @@ def build(ctx, kit):
     lakes = view(top("lakes"), 430, 24, 70)
     keys = [
         (0.0, full),
-        (b["every"]["start"], full_in, "inOut"),
-        (b["squeeze"]["start"] - 0.2, full_in, "linear"),
+        (b["every"]["start"], full_in, "linear"),
+        (b["squeeze"]["start"] - 0.2, full_in.closer(0.9), "linear"),
         (b["size"]["start"] - 0.1, big, "inOut"),
-        (b["size"]["end"] + 0.3, big, "linear"),
+        (b["size"]["end"] + 0.3, big.closer(0.9), "linear"),
         (b["nine"]["start"] + 1.2, rowshot, "inOut"),
-        (b["nine"]["end"] + 0.4, rowshot, "linear"),
+        (b["nine"]["end"] + 0.4, rowshot.closer(0.88), "linear"),
         (b["salt"]["start"] + 1.4, big_wide, "inOut"),
-        (b["fresh"]["start"] + 0.2, big_wide, "linear"),
+        (b["fresh"]["start"] + 0.2, big_wide.closer(0.93), "linear"),
         (b["fresh"]["start"] + 2.2, pair1, "inOut"),
-        (b["freshsize"]["start"] - 0.3, pair1, "linear"),
+        (b["freshsize"]["start"] - 0.3, pair1.closer(0.93), "linear"),
         (b["freshsize"]["start"] + 1.0, fresh, "inOut"),
-        (b["lakes"]["start"] - 0.1, fresh, "linear"),
+        (b["lakes"]["start"] - 0.1, fresh.closer(0.9), "linear"),
         (b["lakes"]["start"] + 1.3, pair2, "inOut"),
-        (b["lakesize"]["start"] - 0.2, pair2, "linear"),
+        (b["lakesize"]["start"] - 0.2, pair2.closer(0.95), "linear"),
         (b["lakesize"]["start"] + 1.0, lakes, "inOut"),
-        (b["blue"]["start"] - 0.3, lakes, "linear"),
+        (b["blue"]["start"] - 0.3, lakes.closer(0.9), "linear"),
         (b["blue"]["start"] + 2.0, full, "inOut5"),
-        (T + 1, full, "linear"),
+        (T + 1, full.closer(0.86), "linear"),
     ]
 
     def path(t):
@@ -155,7 +155,7 @@ def build(ctx, kit):
                 k = kit.EASE[e[0] if e else "inOut"](kit.inv(t0, t1, t))
                 q, target, dist, lens, shift = kit.blend(s0, s1, k)
                 # a slow drift, so no shot is ever quite still
-                drift = Quaternion((0, 0, 1), math.radians(0.25 * math.sin(t * 0.35)))
+                drift = Quaternion((0, 0, 1), math.radians(0.5 * math.sin(t * 0.35)))
                 return drift @ q, target, dist, lens, shift
         return kit.blend(keys[-1][1], keys[-1][1], 0)
 

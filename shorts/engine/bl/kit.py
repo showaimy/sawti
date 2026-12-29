@@ -402,6 +402,13 @@ class Shot:
         self.lens = lens
         self.shift = shift
 
+    def closer(self, k):
+        """The same shot, k times the distance: a hold that creeps in never reads as a frozen picture."""
+        c = Shot.__new__(Shot)
+        c.__dict__.update(self.__dict__)
+        c.distance = self.distance * k
+        return c
+
 
 def blend(a, b, k):
     """Between two shots: quaternion slerp for the turn, log-space for the distance, so zooms feel even."""
