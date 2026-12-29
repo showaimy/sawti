@@ -1,0 +1,99 @@
+# Pushing videos/<id>/publish.json renders that video, checks it and uploads it to the channel.
+# A video with a published.json is done and is never uploaded again.
+name: Publish Shorts
+
+on:
+  push:
+    branches: ['claude/focused-dirac-mh8vn8']
+    paths: ['shorts/videos/*/publish.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: shorts
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }} # the branch tip, so a queued run sees what the run before it published
+
+      - name: Find the videos to publish
+        id: due
+        run: |
+          due=""
+          for p in videos/*/publish.json; do
+            d=$(dirname "$p")
+            if [ -f "$p" ] && [ ! -f "$d/published.json" ]; then due="$due $d"; fi
+          done
+          echo "due:$due"
+          echo "videos=$due" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check the sign-in and the channel
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node engine/publish.mjs none --check
+
+      - uses: actions/setup-python@v6
+        if: steps.due.outputs.videos != ''
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: shorts/requirements.txt
+
+      - uses: actions/cache@v4
+        if: steps.due.outputs.videos != ''
+        with:
+          path: shorts/.models
+          key: shorts-models-${{ hashFiles('shorts/engine/setup.py') }}
+
+      - name: Install
+        if: steps.due.outputs.videos != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          npm ci
+          pip install -r requirements.txt
+          python engine/setup.py
+
+      - name: Render, check and upload
+        if: steps.due.outputs.videos != ''
+        env:
+          VIDEOS: ${{ steps.due.outputs.videos }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          one() {
+            python engine/voice.py "$1" && node engine/cues.mjs "$1" && python engine/audio.py "$1" && python engine/listen.py "$1" &&
+              node engine/render.mjs "$1" && node engine/check.mjs "$1" && node engine/publish.mjs "$1" &&
+              git add "$1/published.json" && git commit -qm "Published $(basename "$1")" && git pull -q --rebase && git push -q
+          }
+          failed=""
+          for d in $VIDEOS; do one "$d" || failed="$failed $d"; done
+          if [ -n "$failed" ]; then echo "::error::not published:$failed"; exit 1; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.due.outputs.videos != ''
+        with:
+          name: shorts
+          path: shorts/out/*.mp4
+          if-no-files-found: ignore
+          retention-days: 14
