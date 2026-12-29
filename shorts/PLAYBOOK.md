@@ -63,6 +63,8 @@ From `shorts/`:
 6. Write `publish.json`. The title is under 60 characters, specific and true, and different from every earlier title. The description has 2 or 3 sentences, the sources with links, "Narration: AI voice.", and up to 3 hashtags. Take `publishAt` from `node engine/slots.mjs 2`.
 7. Commit and push to `claude/focused-dirac-mh8vn8` (pull with rebase first). The "Publish Shorts" workflow renders the video, checks it with `engine/check.mjs`, uploads it and commits `published.json`.
 
+A 3D camera must never pass through an object or stand still: make `scene.py` stop with an error if it does, let every hold creep, and look at a low-resolution still in the middle of every move. To see a finished render, push `review.json` with its run id and video id; the frames land on the branch `claude/review`.
+
 If the sandbox cannot download the voice model or Blender, do not publish blind: say exactly what was blocked in the final message and stop.
 
 ## Before starting new work
