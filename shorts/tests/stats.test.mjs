@@ -15,6 +15,14 @@ test('counts new videos and the views gained since a week ago', () => {
   assert.deepEqual([w.published, w.viewsThisWeek, w.viewsOfNewVideos, w.totalViews, w.newSubscribers, w.fullWeek], [1, 90, 40, 190, 4, true]);
 });
 
+test('measures progress to monetization over the last 90 days only', () => {
+  const w = week([
+    { at: '2027-01-01T06:00:00Z', subscribers: 100, videos: { a: v('2026-12-29T00:00:00Z', 1e6) } },
+    { at: '2027-04-15T06:00:00Z', subscribers: 500, videos: { a: v('2026-12-29T00:00:00Z', 3e6) } },
+  ]);
+  assert.deepEqual([w.monetization.views90Days, w.monetization.viewsPercent, w.monetization.subscribersPercent], [2e6, 10, 50]);
+});
+
 test('says when there is no full week to compare with', () => {
   const w = week([{ at: '2026-12-29T12:00:00Z', subscribers: 1, videos: { a: v('2026-12-28T00:00:00Z', 7) } }]);
   assert.deepEqual([w.fullWeek, w.viewsThisWeek, w.totalViews], [false, 0, 7]);

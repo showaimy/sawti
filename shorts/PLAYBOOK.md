@@ -4,6 +4,23 @@ The channel shows one astonishing true comparison per Short, at true scale. The 
 
 Two good videos beat ten thin ones: YouTube stops paying and recommending channels that post repetitive, templated videos. If a video is not good enough, ship one and say why.
 
+## The goal
+
+**At least 3,000 SAR (800 USD) a month from YouTube**, set by the owner on 29 December 2026. The way there:
+1. Get into the YouTube Partner Program: 1,000 subscribers and 20 million Shorts views in 90 days (the rule from 1 February 2027). That is about 222,000 views a day, so a few breakout videos matter far more than many average ones.
+2. Stay above 10 million Shorts views every 90 days, which Shorts ad income needs from then on.
+
+Reach it honestly: no bought views or subscribers, no engagement bait, no misleading titles, no reposts. Those get a channel removed.
+
+## Learn before you make
+
+At the start of a run, if the `to` time in `stats/week.json` is over 20 hours old, write the time into `stats/ask.txt`, push it, and wait up to 3 minutes for the "Channel numbers" workflow. Then read `stats/week.json` and compare videos of a similar age, by views per day since they were published:
+- Make one video of the run on what is working: the same kind of question, hook or feeling as the strongest videos, with a new subject. Never the same topic or a reskin.
+- Make the other an experiment, in a kind or hook style the channel has not tried.
+- Drop a kind after three clearly weak videos. Under 48 hours or 5 videos of evidence is noise: do not conclude from it.
+
+Write in the commit message which one was which and why.
+
 ## A video
 
 `videos/<id>/` holds:
@@ -42,7 +59,7 @@ From `shorts/`:
 2. Research, then write the script. Read it aloud in your head: would a stranger keep watching at second 3, 8 and 15?
 3. `python engine/voice.py videos/<id>`; for 3D then `python engine/blender.py videos/<id> prepare`; then `node engine/cues.mjs videos/<id>`, `python engine/audio.py videos/<id>`, `python engine/listen.py videos/<id>`.
 4. `node engine/still.mjs videos/<id> 0 1 2.5 ...`: at least 12 moments, including every beat and the middle of every fast move, then **open `build/still.png` and look at it**. Fix overlaps, empty frames, wrong scale and unreadable subjects. Repeat until a critical stranger would find nothing. For 3D, render stills first with `python engine/blender.py videos/<id> still F ...`.
-5. `node --test tests/`.
+5. `node --test tests/*.mjs`.
 6. Write `publish.json`. The title is under 60 characters, specific and true, and different from every earlier title. The description has 2 or 3 sentences, the sources with links, "Narration: AI voice.", and up to 3 hashtags. Take `publishAt` from `node engine/slots.mjs 2`.
 7. Commit and push to `claude/focused-dirac-mh8vn8` (pull with rebase first). The "Publish Shorts" workflow renders the video, checks it with `engine/check.mjs`, uploads it and commits `published.json`.
 
