@@ -1,17 +1,28 @@
 {
   "from": "2026-12-29T11:31:00.316Z",
-  "to": "2026-12-29T11:31:00.316Z",
+  "to": "2026-12-29T11:32:32.177Z",
   "fullWeek": false,
   "published": 3,
-  "viewsThisWeek": 0,
-  "viewsOfNewVideos": 1255,
+  "viewsThisWeek": 2,
+  "viewsOfNewVideos": 1257,
   "totalVideos": 3,
-  "totalViews": 1255,
+  "totalViews": 1257,
   "likes": 16,
   "comments": 0,
   "subscribers": 0,
   "newSubscribers": 0,
   "videos": [
+    {
+      "id": "9CMGc1VGxIo",
+      "url": "https://youtube.com/shorts/9CMGc1VGxIo",
+      "title": "Your Textbook Lied About the Moon #shorts",
+      "published": "2026-12-29T07:47:04Z",
+      "views": 212,
+      "likes": 5,
+      "comments": 0,
+      "gained": 2,
+      "isNew": true
+    },
     {
       "id": "tvMucovjQU4",
       "url": "https://youtube.com/shorts/tvMucovjQU4",
@@ -19,17 +30,6 @@
       "published": "2026-12-29T07:47:34Z",
       "views": 259,
       "likes": 1,
-      "comments": 0,
-      "gained": 0,
-      "isNew": true
-    },
-    {
-      "id": "9CMGc1VGxIo",
-      "url": "https://youtube.com/shorts/9CMGc1VGxIo",
-      "title": "Your Textbook Lied About the Moon #shorts",
-      "published": "2026-12-29T07:47:04Z",
-      "views": 210,
-      "likes": 5,
       "comments": 0,
       "gained": 0,
       "isNew": true
