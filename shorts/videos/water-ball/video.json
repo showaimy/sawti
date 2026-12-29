@@ -1,0 +1,23 @@
+{
+  "id": "water-ball",
+  "renderer": "blender",
+  "fps": 30,
+  "voice": "bm_george",
+  "speed": 1.06,
+  "lead": 0.35,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 92, "root": 50 },
+  "beats": [
+    { "id": "take", "say": "Take every drop of water on Earth.", "gap": 0.35 },
+    { "id": "every", "say": "Every ocean, every glacier, every cloud,", "gap": 0.2 },
+    { "id": "squeeze", "say": "and squeeze it into one ball.", "gap": 0.9 },
+    { "id": "size", "say": "[[860 miles|Eight hundred and sixty miles]] across.", "gap": 0.5 },
+    { "id": "nine", "say": "Line up nine of them, and they still don't cross the planet.", "gap": 0.7 },
+    { "id": "salt", "say": "And almost all of it is salt water.", "gap": 0.4 },
+    { "id": "fresh", "say": "The fresh water in the ground, the swamps, the lakes and rivers?", "gap": 0.3 },
+    { "id": "freshsize", "say": "[[170 miles|A hundred and seventy miles.]]", "gap": 0.55 },
+    { "id": "lakes", "say": "Just the lakes and rivers?", "gap": 0.3 },
+    { "id": "lakesize", "say": "[[35 miles.|Thirty five miles.]]", "gap": 0.8 },
+    { "id": "blue", "say": "So much for the blue planet.", "gap": 1.2 }
+  ]
+}

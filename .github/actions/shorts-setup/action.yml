@@ -1,0 +1,49 @@
+name: Shorts setup
+description: Node, ffmpeg and the npm packages; on request Python with the voice models, and the official Blender LTS build.
+inputs:
+  python:
+    description: install Python, the voice and the listening models
+    default: 'false'
+  blender:
+    description: install Blender (cached; checked against its published SHA-256)
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+    - name: Install ffmpeg and the npm packages
+      shell: bash
+      working-directory: shorts
+      run: |
+        sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+        npm ci
+    - uses: actions/setup-python@v6
+      if: inputs.python == 'true' || inputs.blender == 'true'
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: shorts/requirements.txt
+    - uses: actions/cache@v4
+      if: inputs.python == 'true'
+      with:
+        path: shorts/.models
+        key: shorts-models-${{ hashFiles('shorts/engine/setup.py', 'shorts/engine/listen.py') }}
+    - name: Install the voice
+      if: inputs.python == 'true'
+      shell: bash
+      working-directory: shorts
+      run: pip install -r requirements.txt && python engine/setup.py
+    - uses: actions/cache@v4
+      if: inputs.blender == 'true'
+      with:
+        path: shorts/.blender
+        key: shorts-blender-${{ hashFiles('shorts/engine/get_blender.py') }}
+    - name: Install Blender
+      if: inputs.blender == 'true'
+      shell: bash
+      working-directory: shorts
+      run: |
+        sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null
+        python engine/get_blender.py

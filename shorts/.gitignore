@@ -5,3 +5,4 @@ build/
 build-cache/
 out/
 __pycache__/
+.blender/
