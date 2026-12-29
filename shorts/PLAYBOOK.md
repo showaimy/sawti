@@ -69,6 +69,8 @@ If the sandbox cannot download the voice model or Blender, do not publish blind:
 
 ## Before starting new work
 
+A push only renders the videos whose `publish.json` it adds or changes, so to retry a video, change its `publish.json` (a new `publishAt` will do).
+
 Look at the latest "Publish Shorts" runs and at every folder with a `publish.json` but no `published.json`. If one failed, fix that first; it counts as one of the run's videos. If more than 6 are waiting, make none and say so.
 
 Never read, print or change the YouTube secrets, never upload outside the workflow, never weaken `check.mjs` or the channel check to get a video through, and never open a pull request.
