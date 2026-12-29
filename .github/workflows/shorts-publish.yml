@@ -4,8 +4,8 @@
 # artifact (no upload): that is how a new video is reviewed before it gets a publish.json.
 #
 # 2D videos render on one machine. 3D videos ("renderer": "blender" in video.json) are split: one job makes the
-# voice, sound and camera data, SHARDS jobs each render an equal share of the Blender frames and composite the
-# captions over them, and a last job joins the shares, checks the result with engine/check.mjs and uploads it.
+# voice, sound and camera data, SHARDS jobs each render every SHARDS-th Blender frame, and a last job puts the
+# captions and tape over all of them, checks the result with engine/check.mjs and uploads it.
 name: Publish Shorts
 
 on:
@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SHARDS: 20 # machines per 3D video; GitHub runs up to 20 jobs at once for a free account
+  SHARDS: 16 # machines per 3D video: the first run had 20 but only 16-17 ran at once, the rest waited
 
 defaults:
   run:
@@ -68,6 +68,7 @@ jobs:
   prepare:
     needs: plan
     if: needs.plan.outputs.any == 'true'
+    continue-on-error: true # one bad video must not stop the others: its own finish job fails for lack of files
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -93,7 +94,7 @@ jobs:
         run: node engine/cues.mjs "$D" && python engine/audio.py "$D" && python engine/listen.py "$D"
       - name: Render the 2D video
         if: '!matrix.video.blender'
-        run: node engine/render.mjs "${{ matrix.video.dir }}" && node engine/check.mjs "${{ matrix.video.dir }}"
+        run: node engine/render.mjs "${{ matrix.video.dir }}" # checked in the finish job, once it is kept for a look
       - name: Name the artifact
         id: name
         run: echo "id=$(jq -r .id '${{ matrix.video.dir }}/video.json')" >> "$GITHUB_OUTPUT"
@@ -114,10 +115,11 @@ jobs:
           path: shorts/out/${{ steps.name.outputs.id }}.mp4
           retention-days: 14
 
-  # one share of a 3D video's frames: Blender renders them, then the captions and tape go on top
+  # one share of a 3D video's Blender frames: every SHARDS-th frame, so each machine gets easy and hard shots alike
   frames:
     needs: [plan, prepare]
     if: needs.plan.outputs.shards != '[]'
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -139,17 +141,12 @@ jobs:
           name: build-${{ steps.name.outputs.id }}
           path: shorts/${{ matrix.shard.dir }}/build
       - name: Render share ${{ matrix.shard.k }} of ${{ matrix.shard.n }}
-        env:
-          D: ${{ matrix.shard.dir }}
-          K: ${{ matrix.shard.k }}
-          N: ${{ matrix.shard.n }}
-        run: |
-          python engine/blender.py "$D" share "$K" "$N" | grep -v '^Fra:'
-          node engine/render.mjs "$D" --part "$K" "$N"
+        run: python engine/blender.py "${{ matrix.shard.dir }}" share "${{ matrix.shard.k }}" "${{ matrix.shard.n }}" | grep -v '^Fra:'
       - uses: actions/upload-artifact@v4
         with:
-          name: part-${{ steps.name.outputs.id }}-${{ matrix.shard.k }}
-          path: shorts/${{ matrix.shard.dir }}/build/parts/${{ matrix.shard.k }}.mp4
+          name: frames-${{ steps.name.outputs.id }}-${{ matrix.shard.k }}
+          path: shorts/${{ matrix.shard.dir }}/build/frames/*.png
+          compression-level: 0 # PNG is compressed already
           if-no-files-found: error
           retention-days: 3
 
@@ -177,26 +174,25 @@ jobs:
       - uses: actions/download-artifact@v5
         if: matrix.video.blender
         with:
-          pattern: part-${{ steps.name.outputs.id }}-*
-          path: shorts/${{ matrix.video.dir }}/build/parts
+          pattern: frames-${{ steps.name.outputs.id }}-*
+          path: shorts/${{ matrix.video.dir }}/build/frames
           merge-multiple: true
       - uses: actions/download-artifact@v5
         if: '!matrix.video.blender'
         with:
           name: video-${{ steps.name.outputs.id }}
           path: shorts/out
-      - name: Join and check
-        env:
-          D: ${{ matrix.video.dir }}
-        run: |
-          if [ "${{ matrix.video.blender }}" = true ]; then node engine/render.mjs "$D" --join "$SHARDS"; fi
-          node engine/check.mjs "$D"
-      - uses: actions/upload-artifact@v4
+      - name: Captions over the frames
         if: matrix.video.blender
+        run: node engine/render.mjs "${{ matrix.video.dir }}"
+      - uses: actions/upload-artifact@v4
+        if: matrix.video.blender # kept even when the check below fails, so it can be looked at
         with:
           name: video-${{ steps.name.outputs.id }}
           path: shorts/out/${{ steps.name.outputs.id }}.mp4
           retention-days: 14
+      - name: Check
+        run: node engine/check.mjs "${{ matrix.video.dir }}"
       - name: Check the sign-in and the channel
         if: matrix.video.mode == 'publish'
         env:

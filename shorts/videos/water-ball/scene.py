@@ -8,7 +8,6 @@ Sources (USGS Water Science School, "How Much Water is There on Earth?"; NASA Ea
   The oceans hold about 96.5 % of it.
 Units: 1 Blender unit = 1 km.
 """
-import copy
 import math
 import os
 from pathlib import Path
@@ -130,32 +129,26 @@ def build(ctx, kit):
     lakes = view(top("lakes"), 430, 24, 70)
     away = view(top("lakes"), 2500, 60, 70)  # straight up first: a direct line to the full view runs through the planet
 
-    def near(shot, f):
-        """The same shot from f times the distance: a hold creeps towards it, so the picture never stops."""
-        s = copy.copy(shot)
-        s.distance = shot.distance * f
-        return s
-
     keys = [
         (0.0, full),
         (b["every"]["start"], full_in, "inOut"),
         (b["squeeze"]["start"] - 0.2, full_in, "linear"),
         (b["size"]["start"] - 0.1, big, "inOut"),
-        (b["size"]["end"] + 0.3, near(big, 0.94), "linear"),
+        (b["size"]["end"] + 0.3, big.closer(0.94), "linear"),
         (b["nine"]["start"] + 1.2, rowshot, "inOut"),
-        (b["nine"]["end"] + 0.4, near(rowshot, 1.05), "linear"),
+        (b["nine"]["end"] + 0.4, rowshot.closer(1.05), "linear"),
         (b["salt"]["start"] + 1.4, big_wide, "inOut"),
-        (b["fresh"]["start"] + 0.2, near(big_wide, 0.94), "linear"),
+        (b["fresh"]["start"] + 0.2, big_wide.closer(0.94), "linear"),
         (b["fresh"]["start"] + 2.2, pair1, "inOut"),
-        (b["freshsize"]["start"] - 0.3, near(pair1, 0.95), "linear"),
+        (b["freshsize"]["start"] - 0.3, pair1.closer(0.95), "linear"),
         (b["freshsize"]["start"] + 1.0, fresh, "inOut"),
-        (b["lakes"]["start"] - 0.1, near(fresh, 0.92), "linear"),
+        (b["lakes"]["start"] - 0.1, fresh.closer(0.92), "linear"),
         (b["lakes"]["start"] + 1.3, pair2, "inOut"),
-        (b["lakesize"]["start"] - 0.2, near(pair2, 0.96), "linear"),
+        (b["lakesize"]["start"] - 0.2, pair2.closer(0.96), "linear"),
         (b["lakesize"]["start"] + 1.0, lakes, "inOut"),
-        (b["blue"]["start"] - 0.3, near(lakes, 0.92), "linear"),
+        (b["blue"]["start"] - 0.3, lakes.closer(0.92), "linear"),
         (b["blue"]["start"] + 0.5, away, "in"),
-        (b["blue"]["start"] + 2.2, near(full, 1.06), "out"),
+        (b["blue"]["start"] + 2.2, full.closer(1.06), "out"),
         (T, full, "linear"),  # where the video starts, so it loops
     ]
 

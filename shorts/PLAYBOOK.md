@@ -59,7 +59,7 @@ From `shorts/`:
 2. Research, then write the script. Read it aloud in your head: would a stranger keep watching at second 3, 8 and 15?
 3. `python engine/voice.py videos/<id>`; for 3D then `python engine/blender.py videos/<id> prepare`; then `node engine/cues.mjs videos/<id>`, `python engine/audio.py videos/<id>`, `python engine/listen.py videos/<id>`.
 4. `node engine/still.mjs videos/<id> 0 1 2.5 ...`: at least 12 moments, including every beat and the middle of every fast move, then **open `build/still.png` and look at it**. Fix overlaps, empty frames, wrong scale and unreadable subjects. Repeat until a critical stranger would find nothing. For 3D, render stills first with `python engine/blender.py videos/<id> still F ...`.
-5. `node --test tests/*.mjs`.
+5. `node --test tests/*.mjs`. Then, for a 2D video, `node engine/render.mjs videos/<id> --draft` and `node engine/check.mjs videos/<id>`: the same gate as the publishing workflow, with the times of any fault. **Never push a `publish.json` that has not passed it.** The usual failure is a picture that stands still for 0.4 s, often under a label or at the end: keep the camera creeping or the subject moving in every hold, right to the last frame.
 6. Write `publish.json`. The title is under 60 characters, specific and true, and different from every earlier title. The description has 2 or 3 sentences, the sources with links, "Narration: AI voice.", and up to 3 hashtags. Take `publishAt` from `node engine/slots.mjs 2`.
 7. Commit and push to `claude/focused-dirac-mh8vn8` (pull with rebase first). The "Publish Shorts" workflow renders the video, checks it with `engine/check.mjs`, uploads it and commits `published.json`.
 

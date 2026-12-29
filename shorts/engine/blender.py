@@ -2,7 +2,7 @@
 
 usage: python engine/blender.py videos/<id> prepare              -> build/screen.json (where things are on screen, per frame)
        python engine/blender.py videos/<id> frames A B           -> build/frames/NNNNN.png for frames A..B-1
-       python engine/blender.py videos/<id> share K N            -> the frames of the K-th of N equal shares (as render.mjs --part)
+       python engine/blender.py videos/<id> share K N            -> frames K, K+N, K+2N, ... (one machine's share)
        python engine/blender.py videos/<id> still F [F ...]      -> build/stills/NNNNN.png
 options: --samples N  --scale P (resolution percent, for tests)  --fps N (default: video.json fps)
 
@@ -77,10 +77,10 @@ def inside():
         (build / "screen.json").write_text(json.dumps({"fps": fps, "frames": out}, separators=(",", ":")))
         print(f"screen: {ctx.frames} frames")
         return
-    if mode == "share":
+    if mode == "share":  # every N-th frame from K: each machine gets the same mix of easy and hard shots
         k, n = nums
-        mode, nums = "frames", [k * ctx.frames // n, (k + 1) * ctx.frames // n]
-    if mode == "frames":
+        todo, where = range(k, ctx.frames, n), build / "frames"
+    elif mode == "frames":
         todo, where = range(nums[0], min(nums[1], ctx.frames)), build / "frames"
     elif mode == "still":
         todo, where = nums, build / "stills"
@@ -90,7 +90,7 @@ def inside():
     times = []
     for f in todo:
         path = where / f"{f:05d}.png"
-        if mode == "frames" and path.exists():
+        if mode != "still" and path.exists():
             continue  # a re-run picks up where it stopped
         t = time.time()
         sc.frame_set(f)
