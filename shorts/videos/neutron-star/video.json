@@ -1,0 +1,17 @@
+{
+  "id": "neutron-star",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 88, "root": 41 },
+  "beats": [
+    { "id": "hook", "say": "A star that covers Manhattan.", "gap": 0.5 },
+    { "id": "manh", "say": "Manhattan is about [[21 km|twenty one kilometers]] long.", "gap": 0.5 },
+    { "id": "star", "say": "This neutron star is about [[25 km|twenty five kilometers]] across.", "gap": 0.55 },
+    { "id": "mass", "say": "Yet it weighs about [[1.4|one point four]] Suns.", "gap": 0.55 },
+    { "id": "sun", "say": "The Sun is [[1.4 million km|one point four million kilometers]] wide.", "gap": 0.55 },
+    { "id": "cube", "say": "One sugar cube of this star weighs about a billion tons.", "gap": 0.6 },
+    { "id": "loop", "say": "A whole star, smaller than a city.", "gap": 0.1 }
+  ]
+}
