@@ -17,10 +17,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: shorts-publish
-  cancel-in-progress: false
-
 env:
   SHARDS: 16 # machines per 3D video: the first run had 20 but only 16-17 ran at once, the rest waited
 
@@ -47,12 +43,13 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          # to upload: a publish.json and no published.json. To preview: a render.json this push added or changed.
+          # Only what this push added or changed, so quick 2D videos never wait for a 3D render already running.
+          # To upload: publish.json, while there is no published.json. To preview: render.json. By hand: everything not up yet.
           changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || true)
           list=()
           for d in videos/*/; do
             d=${d%/}; mode=""
-            if [ -f "$d/publish.json" ] && [ ! -f "$d/published.json" ]; then mode=publish
+            if [ -f "$d/publish.json" ] && [ ! -f "$d/published.json" ] && { [ -z "$BEFORE" ] || grep -qx "shorts/$d/publish.json" <<<"$changed"; }; then mode=publish
             elif [ -f "$d/render.json" ] && grep -qx "shorts/$d/render.json" <<<"$changed"; then mode=preview; fi
             [ -n "$mode" ] && list+=("{\"dir\":\"$d\",\"mode\":\"$mode\",\"blender\":$(jq '.renderer == "blender"' "$d/video.json")}")
           done
@@ -155,6 +152,9 @@ jobs:
     if: always() && needs.plan.outputs.any == 'true' && needs.prepare.result == 'success' && needs.frames.result != 'failure' && needs.frames.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    concurrency: # two runs of the same video take turns, and the second finds published.json
+      group: finish-${{ matrix.video.dir }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
@@ -211,5 +211,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           node engine/publish.mjs "$D"
-          git add "$D/published.json" && git commit -qm "Published $(basename "$D")"
+          git add "$D/published.json" && git diff --cached --quiet && exit 0
+          git commit -qm "Published $(basename "$D")"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i * 5)); done
