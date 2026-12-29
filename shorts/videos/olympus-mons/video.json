@@ -1,0 +1,18 @@
+{
+  "id": "olympus-mons",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 92, "root": 43 },
+  "beats": [
+    { "id": "hook", "say": "Everest looks huge. Until Mars.", "gap": 0.5 },
+    { "id": "everest", "say": "Everest rises [[8,849 m|8,849 meters]]. The highest point on Earth.", "gap": 0.55 },
+    { "id": "mars", "say": "On Mars stands a volcano called Olympus Mons.", "gap": 0.55 },
+    { "id": "twice", "say": "Stack two Everests, and you're still short.", "gap": 0.5 },
+    { "id": "height", "say": "It rises [[21.9 km|twenty one point nine kilometers]]. Nearly [[2.5|two and a half]] Everests.", "gap": 0.6 },
+    { "id": "wide", "say": "And it is about [[600 km|six hundred kilometers]] wide.", "gap": 0.5 },
+    { "id": "speck", "say": "Next to it, Everest is a speck.", "gap": 0.6 },
+    { "id": "loop", "say": "Everest is only huge on Earth.", "gap": 0.1 }
+  ]
+}
