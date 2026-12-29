@@ -1,0 +1,20 @@
+{
+  "id": "kola-borehole",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.25,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 88, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "This is the deepest hole ever dug.", "gap": 0.35 },
+    { "id": "deep", "say": "[[12,262 m|Twelve thousand, two hundred metres]] down. Over [[7.6 miles|seven and a half miles]].", "gap": 0.45 },
+    { "id": "stack", "say": "Stack Everest, then four Burj Khalifas. Still short.", "gap": 0.5 },
+    { "id": "wide", "say": "Yet it's only [[23 cm|twenty-three centimetres]] wide.", "gap": 0.5 },
+    { "id": "hot", "say": "At the bottom, the rock hit [[180°C|one hundred eighty degrees]].", "gap": 0.35 },
+    { "id": "stop", "say": "Too hot to keep drilling.", "gap": 0.6 },
+    { "id": "zoom", "say": "Now zoom out to the whole Earth.", "gap": 0.5 },
+    { "id": "centre", "say": "The centre is [[6,371 km|six thousand, three hundred seventy-one kilometres]] away.", "gap": 0.5 },
+    { "id": "scratch", "say": "Our deepest hole is a scratch. Not even [[0.2%|point two percent]] of the way.", "gap": 0.6 },
+    { "id": "never", "say": "We have never been deeper.", "gap": 1.0 }
+  ]
+}
