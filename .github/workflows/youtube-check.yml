@@ -1,4 +1,5 @@
 # Signs in to YouTube and confirms the channel. Uploads nothing.
+# Runs when this file changes, for example after replacing a secret.
 name: Check the YouTube link
 
 on:
