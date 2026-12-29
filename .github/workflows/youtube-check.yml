@@ -1,0 +1,26 @@
+# Signs in to YouTube and confirms the channel. Uploads nothing.
+name: Check the YouTube link
+
+on:
+  push:
+    branches: ['claude/focused-dirac-mh8vn8']
+    paths: ['.github/workflows/youtube-check.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node shorts/engine/publish.mjs none --check
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
