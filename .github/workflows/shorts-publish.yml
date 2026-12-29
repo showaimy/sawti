@@ -1,11 +1,17 @@
 # Pushing videos/<id>/publish.json renders that video, checks it and uploads it to the channel.
 # A video with a published.json is done and is never uploaded again.
+# Pushing videos/<id>/render.json renders and checks it the same way, then only keeps it as a downloadable
+# artifact (no upload): that is how a new video is reviewed before it gets a publish.json.
+#
+# 2D videos render on one machine. 3D videos ("renderer": "blender" in video.json) are split: one job makes the
+# voice, sound and camera data, SHARDS jobs each render an equal share of the Blender frames and composite the
+# captions over them, and a last job joins the shares, checks the result with engine/check.mjs and uploads it.
 name: Publish Shorts
 
 on:
   push:
-    branches: ['claude/focused-dirac-mh8vn8']
-    paths: ['shorts/videos/*/publish.json']
+    branches: ['claude/focused-dirac-mh8vn8', 'claude/wonderful-knuth-sxyqym']
+    paths: ['shorts/videos/*/publish.json', 'shorts/videos/*/render.json']
   workflow_dispatch:
 
 permissions:
@@ -15,85 +21,199 @@ concurrency:
   group: shorts-publish
   cancel-in-progress: false
 
+env:
+  SHARDS: 20 # machines per 3D video; GitHub runs up to 20 jobs at once for a free account
+
+defaults:
+  run:
+    working-directory: shorts
+    shell: bash
+
 jobs:
-  publish:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
-    defaults:
-      run:
-        working-directory: shorts
-        shell: bash
+    outputs:
+      videos: ${{ steps.due.outputs.videos }}
+      shards: ${{ steps.due.outputs.shards }}
+      any: ${{ steps.due.outputs.any }}
+      uploads: ${{ steps.due.outputs.uploads }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }} # the branch tip, so a queued run sees what the run before it published
-
-      - name: Find the videos to publish
+          fetch-depth: 0
+      - name: Find the videos to render
         id: due
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          due=""
-          for p in videos/*/publish.json; do
-            d=$(dirname "$p")
-            if [ -f "$p" ] && [ ! -f "$d/published.json" ]; then due="$due $d"; fi
+          # to upload: a publish.json and no published.json. To preview: a render.json this push added or changed.
+          changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || true)
+          list=()
+          for d in videos/*/; do
+            d=${d%/}; mode=""
+            if [ -f "$d/publish.json" ] && [ ! -f "$d/published.json" ]; then mode=publish
+            elif [ -f "$d/render.json" ] && grep -qx "shorts/$d/render.json" <<<"$changed"; then mode=preview; fi
+            [ -n "$mode" ] && list+=("{\"dir\":\"$d\",\"mode\":\"$mode\",\"blender\":$(jq '.renderer == "blender"' "$d/video.json")}")
           done
-          echo "due:$due"
-          echo "videos=$due" >> "$GITHUB_OUTPUT"
+          videos=$(printf '%s\n' "${list[@]}" | jq -sc '.')
+          shards=$(jq -c --argjson n "$SHARDS" '[.[] | select(.blender) | . as $v | range($n) | {dir: $v.dir, k: ., n: $n}]' <<<"$videos")
+          echo "videos=$videos" >> "$GITHUB_OUTPUT"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+          echo "any=$(jq 'length > 0' <<<"$videos")" >> "$GITHUB_OUTPUT"
+          echo "uploads=$(jq '[.[] | select(.mode == "publish")] | length > 0' <<<"$videos")" >> "$GITHUB_OUTPUT"
+          echo "due: $videos"
 
-      - uses: actions/setup-node@v5
+  # voice, sound, the camera data a 3D overlay needs, and the whole video when it is 2D
+  prepare:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJSON(needs.plan.outputs.videos) }}
+    steps:
+      - uses: actions/checkout@v5
         with:
-          node-version: 24
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/shorts-setup
+        with:
+          python: 'true'
+          blender: ${{ matrix.video.blender }}
+      - name: Voice
+        run: python engine/voice.py "${{ matrix.video.dir }}"
+      - name: Camera data
+        if: matrix.video.blender
+        run: python engine/blender.py "${{ matrix.video.dir }}" prepare
+      - name: Sound and listening check
+        env:
+          D: ${{ matrix.video.dir }}
+        run: node engine/cues.mjs "$D" && python engine/audio.py "$D" && python engine/listen.py "$D"
+      - name: Render the 2D video
+        if: '!matrix.video.blender'
+        run: node engine/render.mjs "${{ matrix.video.dir }}" && node engine/check.mjs "${{ matrix.video.dir }}"
+      - name: Name the artifact
+        id: name
+        run: echo "id=$(jq -r .id '${{ matrix.video.dir }}/video.json')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ steps.name.outputs.id }}
+          path: |
+            shorts/${{ matrix.video.dir }}/build/timing.json
+            shorts/${{ matrix.video.dir }}/build/cues.json
+            shorts/${{ matrix.video.dir }}/build/audio.wav
+            shorts/${{ matrix.video.dir }}/build/screen.json
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: '!matrix.video.blender'
+        with:
+          name: video-${{ steps.name.outputs.id }}
+          path: shorts/out/${{ steps.name.outputs.id }}.mp4
+          retention-days: 14
 
+  # one share of a 3D video's frames: Blender renders them, then the captions and tape go on top
+  frames:
+    needs: [plan, prepare]
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/shorts-setup
+        with:
+          blender: 'true'
+      - name: Name the artifact
+        id: name
+        run: echo "id=$(jq -r .id '${{ matrix.shard.dir }}/video.json')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v5
+        with:
+          name: build-${{ steps.name.outputs.id }}
+          path: shorts/${{ matrix.shard.dir }}/build
+      - name: Render share ${{ matrix.shard.k }} of ${{ matrix.shard.n }}
+        env:
+          D: ${{ matrix.shard.dir }}
+          K: ${{ matrix.shard.k }}
+          N: ${{ matrix.shard.n }}
+        run: |
+          python engine/blender.py "$D" share "$K" "$N" | grep -v '^Fra:'
+          node engine/render.mjs "$D" --part "$K" "$N"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ steps.name.outputs.id }}-${{ matrix.shard.k }}
+          path: shorts/${{ matrix.shard.dir }}/build/parts/${{ matrix.shard.k }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  finish:
+    needs: [plan, prepare, frames]
+    if: always() && needs.plan.outputs.any == 'true' && needs.prepare.result == 'success' && needs.frames.result != 'failure' && needs.frames.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJSON(needs.plan.outputs.videos) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/shorts-setup
+      - name: Name the artifact
+        id: name
+        run: echo "id=$(jq -r .id '${{ matrix.video.dir }}/video.json')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v5
+        with:
+          name: build-${{ steps.name.outputs.id }}
+          path: shorts/${{ matrix.video.dir }}/build
+      - uses: actions/download-artifact@v5
+        if: matrix.video.blender
+        with:
+          pattern: part-${{ steps.name.outputs.id }}-*
+          path: shorts/${{ matrix.video.dir }}/build/parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v5
+        if: '!matrix.video.blender'
+        with:
+          name: video-${{ steps.name.outputs.id }}
+          path: shorts/out
+      - name: Join and check
+        env:
+          D: ${{ matrix.video.dir }}
+        run: |
+          if [ "${{ matrix.video.blender }}" = true ]; then node engine/render.mjs "$D" --join "$SHARDS"; fi
+          node engine/check.mjs "$D"
+      - uses: actions/upload-artifact@v4
+        if: matrix.video.blender
+        with:
+          name: video-${{ steps.name.outputs.id }}
+          path: shorts/out/${{ steps.name.outputs.id }}.mp4
+          retention-days: 14
       - name: Check the sign-in and the channel
+        if: matrix.video.mode == 'publish'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: node engine/publish.mjs none --check
-
-      - uses: actions/setup-python@v6
-        if: steps.due.outputs.videos != ''
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: shorts/requirements.txt
-
-      - uses: actions/cache@v4
-        if: steps.due.outputs.videos != ''
-        with:
-          path: shorts/.models
-          key: shorts-models-${{ hashFiles('shorts/engine/setup.py') }}
-
-      - name: Install
-        if: steps.due.outputs.videos != ''
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-          npm ci
-          pip install -r requirements.txt
-          python engine/setup.py
-
-      - name: Render, check and upload
-        if: steps.due.outputs.videos != ''
+      - name: Upload to the channel
+        if: matrix.video.mode == 'publish'
         env:
-          VIDEOS: ${{ steps.due.outputs.videos }}
+          D: ${{ matrix.video.dir }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          one() {
-            python engine/voice.py "$1" && node engine/cues.mjs "$1" && python engine/audio.py "$1" && python engine/listen.py "$1" &&
-              node engine/render.mjs "$1" && node engine/check.mjs "$1" && node engine/publish.mjs "$1" &&
-              git add "$1/published.json" && git commit -qm "Published $(basename "$1")" && git pull -q --rebase && git push -q
-          }
-          failed=""
-          for d in $VIDEOS; do one "$d" || failed="$failed $d"; done
-          if [ -n "$failed" ]; then echo "::error::not published:$failed"; exit 1; fi
-
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.due.outputs.videos != ''
-        with:
-          name: shorts
-          path: shorts/out/*.mp4
-          if-no-files-found: ignore
-          retention-days: 14
+          node engine/publish.mjs "$D"
+          git add "$D/published.json" && git commit -qm "Published $(basename "$D")"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i * 5)); done
