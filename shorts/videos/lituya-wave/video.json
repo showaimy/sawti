@@ -1,0 +1,18 @@
+{
+  "id": "lituya-wave",
+  "voice": "bm_george",
+  "speed": 1.06,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 100, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "Water once climbed [[524 m|524 meters]] up a mountain.", "gap": 0.5 },
+    { "id": "where", "say": "Lituya Bay, Alaska. [[1958|Nineteen fifty eight]].", "gap": 0.45 },
+    { "id": "cause", "say": "An earthquake dropped a mountainside into the bay.", "gap": 0.5 },
+    { "id": "eiffel", "say": "Higher than the Eiffel Tower.", "gap": 0.4 },
+    { "id": "empire", "say": "Higher than the Empire State Building.", "gap": 0.5 },
+    { "id": "trees", "say": "Every tree below this line was gone.", "gap": 0.6 },
+    { "id": "record", "say": "The highest wave run-up ever recorded.", "gap": 0.6 },
+    { "id": "loop", "say": "And it was just water.", "gap": 0.1 }
+  ]
+}
