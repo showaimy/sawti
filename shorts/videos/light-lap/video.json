@@ -1,0 +1,18 @@
+{
+  "id": "light-lap",
+  "voice": "bm_george",
+  "speed": 1.04,
+  "lead": 0.1,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 120, "root": 52 },
+  "beats": [
+    { "id": "one", "say": "This is one second of light.", "gap": 0.35 },
+    { "id": "slow", "say": "Slowed down ten times.", "gap": 0.4 },
+    { "id": "around", "say": "It races around the entire Earth.", "gap": 0.5 },
+    { "id": "laps", "say": "Seven and a half laps.", "gap": 1.9 },
+    { "id": "jet", "say": "A jet needs almost two days for one.", "gap": 0.8 },
+    { "id": "sun", "say": "Sunlight takes eight minutes to reach us.", "gap": 0.6 },
+    { "id": "many", "say": "More than [[3,700|thirty seven hundred]] laps.", "gap": 0.7 },
+    { "id": "loop", "say": "And this was one second of light.", "gap": 0.1 }
+  ]
+}
