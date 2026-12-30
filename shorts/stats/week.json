@@ -1,35 +1,35 @@
 {
   "from": "2026-12-29T11:31:00.316Z",
-  "to": "2026-12-29T12:18:09.543Z",
+  "to": "2026-12-30T17:01:34.471Z",
   "fullWeek": false,
-  "published": 3,
-  "viewsThisWeek": 164,
-  "viewsOfNewVideos": 1419,
-  "totalVideos": 3,
-  "totalViews": 1419,
-  "likes": 17,
+  "published": 10,
+  "viewsThisWeek": 2253,
+  "viewsOfNewVideos": 3508,
+  "totalVideos": 10,
+  "totalViews": 3508,
+  "likes": 33,
   "comments": 0,
-  "subscribers": 0,
-  "newSubscribers": 0,
+  "subscribers": 1,
+  "newSubscribers": 1,
   "monetization": {
-    "views90Days": 1419,
+    "views90Days": 3508,
     "target": {
       "subscribers": 1000,
       "views90Days": 20000000
     },
-    "viewsPercent": 0.007,
-    "subscribersPercent": 0
+    "viewsPercent": 0.018,
+    "subscribersPercent": 0.1
   },
   "videos": [
     {
-      "id": "1FQndVnv5bc",
-      "url": "https://youtube.com/shorts/1FQndVnv5bc",
-      "title": "How Tall Is $1 Trillion in $100 Bills? #shorts",
-      "published": "2026-12-29T07:46:25Z",
-      "views": 868,
-      "likes": 10,
+      "id": "CytM2VRpRkU",
+      "url": "https://youtube.com/shorts/CytM2VRpRkU",
+      "title": "Everest Looks Huge. Then Comes Mars.",
+      "published": "2026-12-30T12:00:35Z",
+      "views": 858,
+      "likes": 9,
       "comments": 0,
-      "gained": 82,
+      "gained": 858,
       "isNew": true
     },
     {
@@ -37,10 +37,21 @@
       "url": "https://youtube.com/shorts/tvMucovjQU4",
       "title": "We Sank the Burj Khalifa in the Ocean. It Kept Going. #shorts",
       "published": "2026-12-29T07:47:34Z",
-      "views": 312,
-      "likes": 2,
+      "views": 882,
+      "likes": 6,
       "comments": 0,
-      "gained": 53,
+      "gained": 623,
+      "isNew": true
+    },
+    {
+      "id": "1FQndVnv5bc",
+      "url": "https://youtube.com/shorts/1FQndVnv5bc",
+      "title": "How Tall Is $1 Trillion in $100 Bills? #shorts",
+      "published": "2026-12-29T07:46:25Z",
+      "views": 1164,
+      "likes": 7,
+      "comments": 0,
+      "gained": 378,
       "isNew": true
     },
     {
@@ -48,10 +59,76 @@
       "url": "https://youtube.com/shorts/9CMGc1VGxIo",
       "title": "Your Textbook Lied About the Moon #shorts",
       "published": "2026-12-29T07:47:04Z",
-      "views": 239,
-      "likes": 5,
+      "views": 573,
+      "likes": 11,
       "comments": 0,
-      "gained": 29,
+      "gained": 363,
+      "isNew": true
+    },
+    {
+      "id": "iv8CLVuj70U",
+      "url": "https://youtube.com/shorts/iv8CLVuj70U",
+      "title": "Earth's 4.5 Billion Years as One Day: Humans Are 6 Seconds",
+      "published": "2026-12-29T18:30:19Z",
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "gained": 11,
+      "isNew": true
+    },
+    {
+      "id": "90Zu5ChzeVA",
+      "url": "https://youtube.com/shorts/90Zu5ChzeVA",
+      "title": "Water Climbed 524 m Up a Mountain in Alaska",
+      "published": "2026-12-29T21:30:36Z",
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "gained": 5,
+      "isNew": true
+    },
+    {
+      "id": "QVTrtAwb2oQ",
+      "url": "https://youtube.com/shorts/QVTrtAwb2oQ",
+      "title": "Light Circles the Earth 7.5 Times in One Second",
+      "published": "2026-12-29T23:00:14Z",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "gained": 4,
+      "isNew": true
+    },
+    {
+      "id": "tJqUulTxsOU",
+      "url": "https://youtube.com/shorts/tJqUulTxsOU",
+      "title": "All the Water on Earth Fits in This Ball",
+      "published": "2026-12-29T20:00:37Z",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "gained": 4,
+      "isNew": true
+    },
+    {
+      "id": "QOLGm1QhO0U",
+      "url": "https://youtube.com/shorts/QOLGm1QhO0U",
+      "title": "The Deepest Hole Ever Dug Is Just a Scratch",
+      "published": "2026-12-29T17:00:08Z",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "gained": 4,
+      "isNew": true
+    },
+    {
+      "id": "Mlfo6m44rKg",
+      "url": "https://youtube.com/shorts/Mlfo6m44rKg",
+      "title": "A Star Smaller Than Manhattan Weighs 1.4 Suns",
+      "published": "2026-12-30T17:00:24Z",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "gained": 3,
       "isNew": true
     }
   ]
