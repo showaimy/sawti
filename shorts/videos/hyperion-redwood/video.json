@@ -1,0 +1,18 @@
+{
+  "id": "hyperion-redwood",
+  "voice": "af_bella",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 100, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "A tree taller than the Statue of Liberty.", "gap": 0.45 },
+    { "id": "meet", "say": "Meet Hyperion, a coast redwood in California.", "gap": 0.5 },
+    { "id": "jet", "say": "Stand a jumbo jet on its tail. [[76 m|Seventy-six meters.]]", "gap": 0.5 },
+    { "id": "liberty", "say": "The Statue of Liberty, torch included: [[93 m|ninety-three.]]", "gap": 0.5 },
+    { "id": "tree", "say": "Hyperion: [[116 m|one hundred sixteen.]]", "gap": 0.7 },
+    { "id": "people", "say": "Now stack people beside it.", "gap": 0.4 },
+    { "id": "sixty", "say": "[[66|Sixty-six]] of them, head to toe.", "gap": 0.6 },
+    { "id": "end", "say": "Just one tree.", "gap": 1.0 }
+  ]
+}
