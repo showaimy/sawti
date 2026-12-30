@@ -1,0 +1,18 @@
+{
+  "id": "whale-heart",
+  "voice": "af_heart",
+  "speed": 1.04,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 60, "root": 40 },
+  "beats": [
+    { "id": "hook", "say": "This heart weighs [[180 kg|one hundred eighty kilograms]].", "gap": 0.5 },
+    { "id": "whale", "say": "It belongs to the largest animal ever known. A blue whale.", "gap": 0.6 },
+    { "id": "yours", "say": "Yours weighs about [[300 g|three hundred grams]].", "gap": 0.5 },
+    { "id": "times", "say": "The whale's is [[600|six hundred]] times heavier.", "gap": 0.7 },
+    { "id": "slow", "say": "And it's slow. On a deep dive, it can drop to just two beats a minute.", "gap": 0.6 },
+    { "id": "thirty", "say": "One beat, every thirty seconds.", "gap": 0.5 },
+    { "id": "count", "say": "Meanwhile, yours beats about thirty five times.", "gap": 0.8 },
+    { "id": "loop", "say": "A heart this big can take its time.", "gap": 0.1 }
+  ]
+}
