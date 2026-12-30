@@ -1,0 +1,19 @@
+{
+  "id": "gold-cube",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 96, "root": 43 },
+  "beats": [
+    { "id": "hook", "say": "All the gold ever mined fits in this.", "gap": 0.5 },
+    { "id": "what", "say": "Every coin, ring and crown in history.", "gap": 0.5 },
+    { "id": "mass", "say": "About [[220,000 tonnes|two hundred twenty thousand tonnes.]]", "gap": 0.5 },
+    { "id": "bars", "say": "That's about [[18 million|eighteen million]] gold bars.", "gap": 0.55 },
+    { "id": "cube", "say": "Melt them all, and you get one cube.", "gap": 0.5 },
+    { "id": "side", "say": "Just [[22 m|twenty-two meters]] on each side.", "gap": 0.5 },
+    { "id": "people", "say": "Thirteen people tall.", "gap": 0.5 },
+    { "id": "court", "say": "Shorter than a tennis court is long.", "gap": 0.6 },
+    { "id": "end", "say": "All of it, in one block.", "gap": 1.0 }
+  ]
+}

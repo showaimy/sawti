@@ -1,0 +1,18 @@
+{
+  "id": "space-drive",
+  "voice": "am_adam",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 108, "root": 47 },
+  "beats": [
+    { "id": "hook", "say": "Space is closer than you think.", "gap": 0.5 },
+    { "id": "burj", "say": "Start at the Burj Khalifa: [[828 m|eight hundred twenty-eight meters.]]", "gap": 0.5 },
+    { "id": "everest", "say": "Climb past Mount Everest: nearly [[9 km|nine kilometers.]]", "gap": 0.5 },
+    { "id": "jet", "say": "A jet cruises at about [[11 km|eleven.]]", "gap": 0.55 },
+    { "id": "karman", "say": "Space begins at [[100 km|one hundred kilometers.]]", "gap": 0.6 },
+    { "id": "drive", "say": "That's about one hour in a car.", "gap": 0.55 },
+    { "id": "iss", "say": "The space station orbits just [[400 km|four hundred kilometers]] up.", "gap": 0.6 },
+    { "id": "end", "say": "Space is only a short drive away. Straight up.", "gap": 1.0 }
+  ]
+}
