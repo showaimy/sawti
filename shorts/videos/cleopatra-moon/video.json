@@ -1,0 +1,17 @@
+{
+  "id": "cleopatra-moon",
+  "voice": "af_bella",
+  "speed": 1.04,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 72, "root": 40 },
+  "beats": [
+    { "id": "hook", "say": "The pyramids were ancient to Cleopatra.", "gap": 0.5 },
+    { "id": "pyr", "say": "The Great Pyramid is about [[4,600|four thousand six hundred]] years old.", "gap": 0.5 },
+    { "id": "cleo", "say": "Cleopatra was born about [[2,100|two thousand one hundred]] years ago.", "gap": 0.5 },
+    { "id": "gap1", "say": "That's about [[2,500|twenty five hundred]] years after the pyramid.", "gap": 0.5 },
+    { "id": "gap2", "say": "And only [[2,000|two thousand]] years before the Moon landing.", "gap": 0.6 },
+    { "id": "closer", "say": "She lived closer to Apollo eleven than to the pyramid builders.", "gap": 0.6 },
+    { "id": "loop", "say": "Ancient was already ancient.", "gap": 0.1 }
+  ]
+}
