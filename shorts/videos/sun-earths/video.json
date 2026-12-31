@@ -1,0 +1,17 @@
+{
+  "id": "sun-earths",
+  "voice": "am_adam",
+  "speed": 1.04,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 84, "root": 38 },
+  "beats": [
+    { "id": "hook", "say": "This is Earth. Our whole world.", "gap": 0.5 },
+    { "id": "sun", "say": "Now put the Sun beside it.", "gap": 0.5 },
+    { "id": "wide", "say": "The Sun is [[109|one hundred nine]] times wider.", "gap": 0.5 },
+    { "id": "fill", "say": "Now fill the Sun like a jar. About [[1.3 million|one point three million]] Earths fit inside.", "gap": 0.6 },
+    { "id": "planets", "say": "Add Jupiter. Add every planet. Still a speck.", "gap": 0.5 },
+    { "id": "mass", "say": "The Sun holds [[99.8|ninety nine point eight]] percent of all the mass in our solar system.", "gap": 0.6 },
+    { "id": "loop", "say": "Earth is huge. Just not next to that.", "gap": 0.1 }
+  ]
+}
