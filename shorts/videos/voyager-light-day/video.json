@@ -1,0 +1,19 @@
+{
+  "id": "voyager-light-day",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.15,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 88, "root": 38 },
+  "beats": [
+    { "id": "hook", "say": "Voyager 1 is now one light-day away.", "gap": 0.5 },
+    { "id": "light", "say": "Light needs a full day to reach it.", "gap": 0.5 },
+    { "id": "moon", "say": "[[1.3 s|One point three seconds]] to the Moon.", "gap": 0.3 },
+    { "id": "sun", "say": "Eight minutes to the Sun.", "gap": 0.3 },
+    { "id": "nep", "say": "Four hours to Neptune.", "gap": 0.5 },
+    { "id": "voy", "say": "Voyager took [[49 years|forty nine years]].", "gap": 0.6 },
+    { "id": "msg", "say": "Send it a command today, and the reply takes two days.", "gap": 0.6 },
+    { "id": "end", "say": "Each day, it flies almost four Moon distances more.", "gap": 0.6 },
+    { "id": "loop", "say": "Voyager 1. One light-day away.", "gap": 0.1 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "typhoon-tip",
+  "voice": "af_nicole",
+  "speed": 1.1,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 84, "root": 40 },
+  "beats": [
+    { "id": "hook", "say": "This storm was [[2,220 km|twenty-two hundred kilometers]] wide.", "gap": 0.5 },
+    { "id": "name", "say": "Typhoon Tip, October 1979. The widest storm ever measured.", "gap": 0.55 },
+    { "id": "move", "say": "Now drag it over Europe.", "gap": 0.45 },
+    { "id": "eye", "say": "Its eye sits above Vienna.", "gap": 0.45 },
+    { "id": "reach", "say": "The edge reaches Paris. Rome. Copenhagen.", "gap": 0.55 },
+    { "id": "low", "say": "At its heart, the pressure fell to [[870 millibars|eight hundred seventy millibars]]. The lowest ever recorded.", "gap": 0.6 },
+    { "id": "loop", "say": "A storm [[2,220 km|twenty-two hundred kilometers]] wide.", "gap": 0.1 }
+  ]
+}
