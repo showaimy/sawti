@@ -1,0 +1,18 @@
+{
+  "id": "megaflash",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.15,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 110, "root": 43 },
+  "beats": [
+    { "id": "hook", "say": "One lightning bolt was [[829 km|eight hundred twenty-nine kilometers]] long.", "gap": 0.5 },
+    { "id": "where", "say": "From Texas to near Kansas City.", "gap": 0.45 },
+    { "id": "time", "say": "It lasted [[7.4 seconds|seven point four seconds]].", "gap": 0.6 },
+    { "id": "burj", "say": "Lay the Burj Khalifa on its side. [[828 m|Eight twenty-eight meters.]]", "gap": 0.5 },
+    { "id": "ten", "say": "Ten towers, end to end. Not even close.", "gap": 0.4 },
+    { "id": "hundred", "say": "A hundred. Still not close.", "gap": 0.45 },
+    { "id": "thousand", "say": "It takes a thousand towers.", "gap": 0.6 },
+    { "id": "end", "say": "One flash. A thousand towers long.", "gap": 1.0 }
+  ]
+}
