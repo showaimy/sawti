@@ -1,0 +1,17 @@
+{
+  "id": "grain-atoms",
+  "voice": "af_heart",
+  "speed": 1.04,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 92, "root": 43 },
+  "beats": [
+    { "id": "hook", "say": "Zoom into one grain of sand.", "gap": 0.45 },
+    { "id": "width", "say": "It is half a millimeter wide.", "gap": 0.5 },
+    { "id": "rbc", "say": "About seventy red blood cells fit across it.", "gap": 0.6 },
+    { "id": "dna", "say": "A strand of DNA is [[2 nm|two nanometers]] wide. A quarter of a million fit across.", "gap": 0.6 },
+    { "id": "atom", "say": "Closer. Atoms in quartz sit [[0.16 nm|point one six nanometers]] apart.", "gap": 0.6 },
+    { "id": "steps", "say": "Over [[3 million|three million]] of those steps cross one grain.", "gap": 0.9 },
+    { "id": "end", "say": "One grain of sand.", "gap": 1.0 }
+  ]
+}
