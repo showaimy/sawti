@@ -1,0 +1,18 @@
+{
+  "id": "angel-falls",
+  "voice": "am_adam",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 104, "root": 47 },
+  "beats": [
+    { "id": "hook", "say": "This waterfall is taller than two towers stacked.", "gap": 0.5 },
+    { "id": "meet", "say": "Angel Falls, in Venezuela.", "gap": 0.45 },
+    { "id": "drop", "say": "One unbroken drop: [[807 m|eight hundred seven meters.]]", "gap": 0.6 },
+    { "id": "eiffel", "say": "Stand up the Eiffel Tower. [[330 m|Three hundred thirty.]]", "gap": 0.5 },
+    { "id": "empire", "say": "Put the Empire State Building on top. [[443 m|Four hundred forty-three.]]", "gap": 0.5 },
+    { "id": "sum", "say": "Together: [[773 m|seven hundred seventy-three.]] Still short.", "gap": 0.6 },
+    { "id": "burj", "say": "Only the Burj Khalifa, [[828 m|eight twenty-eight]], is taller.", "gap": 0.7 },
+    { "id": "end", "say": "One waterfall. Taller than two towers.", "gap": 1.0 }
+  ]
+}
