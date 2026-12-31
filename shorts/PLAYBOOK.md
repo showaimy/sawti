@@ -41,7 +41,8 @@ Learn the craft from `ocean-depth` and `trillion-dollars` (2D) and `water-ball` 
 6. **Readable on a phone.** Nothing important above y 120, below y 1560 or right of x 1000 between y 900 and 1560 (YouTube's buttons). Labels never overlap each other, the captions or the tape. The picture always moves.
 7. **Show the thing.** Draw what the words name: say dinosaurs, show one. A chart, clock or bar with labels is not a video on its own, and the main picture changes at least every 3 seconds.
 8. **One number at a time.** A readout must agree with the voice and the caption. `kola-borehole` showed "DEPTH 6,200 m" (the camera's depth) while the voice said 12,262 m: hide a gauge whenever it is not the point.
-9. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. No real private people, tragedies as entertainment, politics, medical advice or gore.
+9. **Shots, not one long glide.** Plan 6 to 10 shots before drawing: a wide one for the scale, a low one looking up, a close one on a detail, a move past the subject. Neighbouring shots differ in angle or distance, and an action carries one into the next (what falls out of one shot lands in the next). Put something with a body in the scene, a person, animal or vehicle, and let it react or do something unexpected once: a small joke is welcome, a false size is not.
+10. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. No real private people, tragedies as entertainment, politics, medical advice or gore.
 
 ## Topics
 
@@ -51,7 +52,10 @@ Starters, to check like any other idea: how thin the crust is, the largest known
 
 ## 2D or 3D
 
-3D takes about 2 hours on 20 machines, so **at most one 3D video per run**, and none when a 3D render is still queued. Choose it when light and volume are the point: planets, water, buildings in haze, animals. Use instancing, PBR materials, ray tracing, subdivision surfaces, emission, volumetric light, Rayleigh scattering, motion blur, quaternion camera moves and ACES tone mapping where they serve the shot; feather groom and inverse kinematics only for animals. Aim for under 60 seconds a frame on a 4-core machine, and measure a still before pushing.
+The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json` was pushed in the last 24 hours and no 3D render is still queued. It takes about 2 hours on 16 machines, so never more than one per run.
+
+**Block it in grey first.** Build the whole 3D video with plain boxes, balls and cylinders at true size, with the final camera and timing, and render one frame in every 10 with `python engine/blender.py videos/<id> still 0 10 20 ... --samples 4 --scale 20`. Look at all of them in order against the script. Only when the shots, sizes and timing tell the story without materials, add detail, materials and light.
+ Choose it when light and volume are the point: planets, water, buildings in haze, animals. Use instancing, PBR materials, ray tracing, subdivision surfaces, emission, volumetric light, Rayleigh scattering, motion blur, quaternion camera moves and ACES tone mapping where they serve the shot; feather groom and inverse kinematics only for animals. Aim for under 60 seconds a frame on a 4-core machine, and measure a still before pushing.
 
 ## Steps
 
