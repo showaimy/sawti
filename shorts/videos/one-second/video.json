@@ -1,0 +1,18 @@
+{
+  "id": "one-second",
+  "voice": "af_bella",
+  "speed": 1.05,
+  "lead": 0.1,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 120, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "One second. How far do you get?", "gap": 0.35 },
+    { "id": "sprint", "say": "A sprinter covers [[12 m|twelve meters.]]", "gap": 0.3 },
+    { "id": "car", "say": "A record Bugatti, [[136 m|one hundred thirty-six.]]", "gap": 0.3 },
+    { "id": "jet", "say": "An airliner, [[250 m|two hundred fifty.]]", "gap": 0.3 },
+    { "id": "iss", "say": "The space station, [[7.8 km|seven point eight kilometers.]]", "gap": 0.35 },
+    { "id": "probe", "say": "NASA's Parker Solar Probe: [[190 km|one hundred ninety kilometers.]]", "gap": 0.4 },
+    { "id": "city", "say": "Riyadh to Dammam, in two seconds.", "gap": 0.6 },
+    { "id": "end", "say": "So. How far did you get?", "gap": 1.0 }
+  ]
+}
