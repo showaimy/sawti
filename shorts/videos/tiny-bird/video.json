@@ -1,0 +1,19 @@
+{
+  "id": "tiny-bird",
+  "voice": "af_heart",
+  "speed": 0.93,
+  "lead": 0.3,
+  "tail": 0.6,
+  "madeForKids": true,
+  "music": { "mood": "playful", "bpm": 104, "root": 57 },
+  "beats": [
+    { "id": "q", "say": "What is the smallest bird?", "gap": 0.7 },
+    { "id": "look", "say": "Inch visits a garden in Cuba.", "gap": 0.5 },
+    { "id": "find", "say": "Zip! Something tiny zooms by!", "gap": 0.5 },
+    { "id": "hover", "say": "It hovers by a flower.", "gap": 0.6 },
+    { "id": "tape", "say": "Inch holds up his tape.", "gap": 0.6 },
+    { "id": "count", "say": "One. Two. Three. Four. Five.", "gap": 0.6 },
+    { "id": "ans", "say": "Inch is as tall as five of them!", "gap": 0.9 },
+    { "id": "end", "say": "The tiniest bird is a super flyer!", "gap": 0.6 }
+  ]
+}
