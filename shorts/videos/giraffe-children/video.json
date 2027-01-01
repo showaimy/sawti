@@ -1,0 +1,19 @@
+{
+  "id": "giraffe-children",
+  "voice": "af_heart",
+  "speed": 0.93,
+  "lead": 0.3,
+  "tail": 0.6,
+  "madeForKids": true,
+  "music": { "mood": "playful", "bpm": 100, "root": 55 },
+  "beats": [
+    { "id": "q", "say": "How tall is a giraffe?", "gap": 0.7 },
+    { "id": "try", "say": "Inch stretches its tape up, up, up.", "gap": 0.5 },
+    { "id": "short", "say": "Not high enough!", "gap": 0.8 },
+    { "id": "kids", "say": "Let's measure with children instead.", "gap": 0.6 },
+    { "id": "count", "say": "One. Two. Three. Four.", "gap": 0.6 },
+    { "id": "ans", "say": "A giraffe is four children tall!", "gap": 0.9 },
+    { "id": "baby", "say": "A baby giraffe is born as tall as a grown-up.", "gap": 0.8 },
+    { "id": "end", "say": "Tall from the very first day!", "gap": 0.6 }
+  ]
+}

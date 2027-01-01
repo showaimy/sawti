@@ -184,6 +184,7 @@ def reverb(x, d=2.2, seed=5):
 MOODS = {  # chords as scale steps above the root (minor key), one per two bars
     "rise": dict(chords=[(0, 7, 12, 15), (8, 12, 15, 20), (3, 10, 15, 19), (10, 14, 17, 22)], arp=(0, 2, 1, 3, 2, 1, 3, 2), bright=1.0),
     "wonder": dict(chords=[(0, 7, 12, 16), (9, 12, 16, 21), (5, 12, 17, 21), (7, 14, 19, 23)], arp=(0, 1, 2, 3, 2, 3, 1, 2), bright=0.9),
+    "playful": dict(chords=[(0, 7, 12, 16), (5, 12, 16, 21), (7, 14, 19, 23), (0, 7, 12, 16)], arp=(0, 2, 1, 3, 2, 1, 3, 2), bright=0.8),
     "deep": dict(chords=[(0, 7, 12, 14), (0, 7, 12, 15), (8, 12, 15, 19), (5, 12, 15, 20)], arp=(0, 3, 1, 2, 3, 1, 2, 1), bright=0.6),
 }
 
