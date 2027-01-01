@@ -5,21 +5,23 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createCanvas, loadImage, watchText, W, H } from './lib/core.mjs';
 import { loadVideo, paint, platePath } from './frame.mjs';
+import { KINDS } from './kinds.mjs';
 
 const SIZES = ['wide', 'medium', 'close'];
-export const LIMITS = { shots: 5, longest: 5.5, shortest: 1, firstLine: 9, voiceBy: 0.6, words: [30, 75], seconds: [14, 40], title: 50, newPicture: 0.13, opening: 0.02 };
+const FIRST_LINE = 9, TITLE = 50, OPENING = 0.02; // for every kind; the rest is in kinds.mjs
 
-export function script(timing, seconds, title) {
+export function script(timing, seconds, title, LIMITS = KINDS.wonder) {
   const bad = [], count = (b) => b.words.length, first = timing.beats[0], words = timing.beats.reduce((n, b) => n + count(b), 0);
-  if (count(first) > LIMITS.firstLine) bad.push(`the first line has ${count(first)} words, at most ${LIMITS.firstLine}`);
-  if (first.words[0].start > LIMITS.voiceBy) bad.push(`the voice starts at ${first.words[0].start.toFixed(2)} s, at most ${LIMITS.voiceBy}`);
+  if (first && count(first) > FIRST_LINE) bad.push(`the first line has ${count(first)} words, at most ${FIRST_LINE}`);
+  if (first?.words[0].start > LIMITS.voiceBy) bad.push(`the voice starts at ${first.words[0].start.toFixed(2)} s, at most ${LIMITS.voiceBy}`);
   if (words < LIMITS.words[0] || words > LIMITS.words[1]) bad.push(`${words} spoken words, should be ${LIMITS.words.join(' to ')}`);
   if (seconds < LIMITS.seconds[0] || seconds > LIMITS.seconds[1]) bad.push(`it runs ${seconds.toFixed(1)} s, should be ${LIMITS.seconds.join(' to ')}`);
-  if (title && title.length > LIMITS.title) bad.push(`the title has ${title.length} characters, at most ${LIMITS.title}`);
+  if (title && title.length > TITLE) bad.push(`the title has ${title.length} characters, at most ${TITLE}`);
   return bad;
 }
 
-export function plan(shots, seconds) {
+export function plan(shots, seconds, LIMITS = KINDS.wonder) {
+  if (!LIMITS.shots) return [];
   if (!shots?.length) return ['the scene returns no shots: build it with film() from engine/lib/shots.mjs, or return shots: [{ t, size }, ...]'];
   const bad = [], at = (i) => `shot ${i + 1} (${shots[i].t.toFixed(1)} s)`;
   if (shots.length < LIMITS.shots) bad.push(`${shots.length} shots, at least ${LIMITS.shots}`);
@@ -29,7 +31,7 @@ export function plan(shots, seconds) {
     if (!SIZES.includes(s.size)) bad.push(`${at(i)} needs a size: ${SIZES.join(', ')}`);
     if (long > LIMITS.longest) bad.push(`${at(i)} lasts ${long.toFixed(1)} s, at most ${LIMITS.longest}`);
     if (long < LIMITS.shortest) bad.push(`${at(i)} lasts ${long.toFixed(1)} s, at least ${LIMITS.shortest}`);
-    if (i && s.size === shots[i - 1].size) bad.push(`${at(i)} is ${s.size} like the one before it`);
+    if (LIMITS.sizes && i && s.size === shots[i - 1].size) bad.push(`${at(i)} is ${s.size} like the one before it`);
   });
   return bad;
 }
@@ -64,19 +66,32 @@ export function difference(a, b) {
   return n / (a.length * 0.75 * 255);
 }
 
-async function pictures(video) {
+async function pictures(video, LIMITS) {
   const { scene, duration } = video, k = createCanvas(W, H), c = k.getContext('2d'), fps = video.fps ?? 60, bad = [];
   const look = async (t, captions = false) => {
     const plate = video.blender ? await loadImage(platePath(video, Math.round(t * fps))) : undefined;
     const boxes = watchText(() => paint(c, captions ? video : { ...video, chunks: [] }, t, fps, plate));
     return { boxes, px: pixels(k) };
   };
-  const mids = scene.shots.map((s, i) => (s.t + (scene.shots[i + 1]?.t ?? duration)) / 2), views = [];
+  if (LIMITS.loop) {
+    const from = (await look(0)).px, join = difference(from, (await look(duration - 1 / fps)).px);
+    if (join > LIMITS.loop) bad.push(`the last picture is not the first one (${join.toFixed(3)}, at most ${LIMITS.loop}), so the loop jumps`);
+    let most = 0;
+    for (let t = 0; t + 1 < duration; t++) {
+      const a = (await look(t)).px, step = difference(a, (await look(t + 1)).px);
+      if (step < 0.03) bad.push(`almost nothing changes from ${t} to ${t + 1} s (${step.toFixed(3)}, at least 0.03)`);
+      most = Math.max(most, difference(from, a));
+    }
+    if (most < 0.12) bad.push(`the picture never gets far from the first one (${most.toFixed(3)}, at least 0.12): give the loop new colours or places on the way`);
+    console.log(`join ${join.toFixed(4)}, furthest picture ${most.toFixed(3)}`);
+  }
+  const shots = LIMITS.shots ? scene.shots : [];
+  const mids = shots.map((s, i) => (s.t + (shots[i + 1]?.t ?? duration)) / 2), views = [];
   for (const t of mids) views.push((await look(t)).px);
   const change = views.slice(1).map((v, i) => difference(views[i], v));
   change.forEach((d, i) => { if (d < LIMITS.newPicture) bad.push(`shots ${i + 1} and ${i + 2} look alike (${d.toFixed(3)}, at least ${LIMITS.newPicture}): change the place, the distance or the angle`); });
   const open = difference((await look(0)).px, (await look(0.7)).px);
-  if (open < LIMITS.opening) bad.push(`hardly anything moves in the first 0.7 s (${open.toFixed(4)}, at least ${LIMITS.opening})`);
+  if (open < OPENING) bad.push(`hardly anything moves in the first 0.7 s (${open.toFixed(4)}, at least ${OPENING})`);
   for (let t = 0.4; t < duration; t += 0.8) bad.push(...labels((await look(t, true)).boxes, t));
   console.log(`picture change between shots: ${change.map((d) => d.toFixed(3)).join(' ')}; opening ${open.toFixed(4)}`);
   return bad;
@@ -87,12 +102,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const publish = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
   if (publish && !publish.madeForKids) { console.log('not a children\'s video: nothing to check'); process.exit(0); }
   const video = await loadVideo(dir);
-  const bad = [...script(video.timing, video.duration, publish?.title), ...plan(video.scene.shots, video.duration)];
-  if (video.scene.shots?.length) bad.push(...await pictures(video));
+  const kind = video.meta.kind, limits = KINDS[kind ?? 'wonder'];
+  if (!limits) throw new Error(`"kind" in video.json must be one of ${Object.keys(KINDS).join(', ')}`);
+  const bad = [...script(video.timing, video.duration, publish?.title, limits), ...plan(video.scene.shots, video.duration, limits)];
+  if (!limits.shots || video.scene.shots?.length) bad.push(...await pictures(video, limits));
   if (bad.length) {
     console.error(`below the bar:\n- ${bad.join('\n- ')}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::error::below the bar: ${bad.join('; ')}`); // shown on the run's page
     process.exit(1);
   }
-  console.log(`${video.meta.id}: ${video.scene.shots.length} shots, above the bar`);
+  console.log(`${video.meta.id} (${kind ?? 'wonder'}): above the bar`);
 }

@@ -1,0 +1,7 @@
+{
+  "id": "twinkle-bounce",
+  "kind": "loop",
+  "seconds": 24,
+  "music": { "mood": "playful", "bpm": 120, "root": 48, "gain": 0 },
+  "beats": []
+}

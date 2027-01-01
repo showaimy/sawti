@@ -106,6 +106,11 @@ def main():
     video = json.loads((folder / "video.json").read_text())
     build = folder / "build"
     build.mkdir(exist_ok=True)
+    if not video["beats"]:  # a loop or a silent cartoon: "seconds" in video.json says how long
+        total = float(video["seconds"])
+        sf.write(build / "voice.wav", np.zeros(int(total * RATE), np.float32), RATE, subtype="PCM_24")
+        (build / "timing.json").write_text(json.dumps({"duration": total, "beats": []}))
+        return print(f"no voice: {total:.2f}s")
     kokoro = Kokoro(str(MODELS / "kokoro-timed.onnx"), str(MODELS / "voices-v1.0.bin"))
     if not kokoro.has_timings:
         raise SystemExit("the voice model has no timing output, run engine/setup.py")

@@ -112,6 +112,15 @@ def chime(note=74, d=2.6, chord=(0, 7, 12, 16, 19), spread=0.055, **_):
     return out
 
 
+def note(note=72, d=1.1, soft=False, pan=0.0, **_):
+    """A toy xylophone bar; soft: a round, quiet accompaniment."""
+    t = t_(d)
+    f = 440 * 2 ** ((note - 69) / 12)
+    parts = ((1, 1, 4.5), (2, 0.25, 7)) if soft else ((1, 1, 4.2), (3.93, 0.34, 11), (9.2, 0.1, 26))
+    x = sum(a * np.sin(2 * np.pi * f * h * t) * np.exp(-t * dec) for h, a, dec in parts)
+    return st(x * np.clip(t / 0.003, 0, 1) * np.clip((d - t) / 0.04, 0, 1), pan) * 0.34
+
+
 def stamp(**_):
     t = t_(0.5)
     thump = np.sin(2 * np.pi * np.cumsum(58 + 130 * np.exp(-t * 45)) / SR) * np.exp(-t * 15)
@@ -167,8 +176,8 @@ def zap(d=0.5, **_):
     return st(x) * 0.3
 
 
-FX = {f.__name__: f for f in (impact, whoosh, riser, tick, pop, chime, stamp, paper, splash, bubbles, sonar, drone, zap)}
-WET = {"impact": 0.22, "whoosh": 0.25, "pop": 0.2, "chime": 0.55, "stamp": 0.12, "splash": 0.3, "bubbles": 0.35, "sonar": 0.9, "drone": 0.3, "tick": 0.08, "zap": 0.4, "riser": 0.2, "paper": 0.08}
+FX = {f.__name__: f for f in (impact, whoosh, riser, tick, pop, chime, stamp, paper, splash, bubbles, sonar, drone, zap, note)}
+WET = {"impact": 0.22, "whoosh": 0.25, "pop": 0.2, "chime": 0.55, "stamp": 0.12, "splash": 0.3, "bubbles": 0.35, "sonar": 0.9, "drone": 0.3, "tick": 0.08, "zap": 0.4, "riser": 0.2, "paper": 0.08, "note": 0.16}
 
 
 def reverb(x, d=2.2, seed=5):
@@ -300,17 +309,22 @@ def main():
     raw_voice = voice.copy()
     voice = polish_voice(voice) * (np.abs(raw_voice).max() / 0.9)
 
-    dry, wet = np.zeros((n, 2)), np.zeros((n, 2))
+    loop = cues.get("loop", False)
+    room = n + 3 * SR if loop else n  # what still rings at the end of a loop is heard at its start
+    dry, wet = np.zeros((room, 2)), np.zeros((room, 2))
     for c in cues["cues"]:
         x = FX[c["type"]](**{k: v for k, v in c.items() if k not in ("t", "type", "gain")}) * c.get("gain", 1.0)
         s = int(c["t"] * SR)
         if s < 0:
             x, s = x[-s:], 0
-        e = min(n, s + len(x))
+        e = min(room, s + len(x))
         if e > s:
             dry[s:e] += x[: e - s]
             wet[s:e] += x[: e - s] * WET[c["type"]]
     fx = dry + reverb(wet)
+    if loop:
+        fx[: 3 * SR] += fx[n:]
+        fx = fx[:n]
 
     fit = lambda x: np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]  # int() vs round() can differ by a sample
     bed, fx = fit(music(total, cues["music"])), fit(fx)
@@ -331,8 +345,12 @@ def main():
     # the bed drops about 12 dB under the voice and comes back in the gaps
     mix = st(voice) * 0.92 / 1.414 * 1.25 + bed * gain * ((0.62 - 0.46 * duck) * hush)[:, None] + fx * (0.8 - 0.3 * duck)[:, None]
     fade = np.ones(n)
-    fade[: int(0.004 * SR)] = np.linspace(0, 1, int(0.004 * SR))
-    fade[-int(0.012 * SR):] = np.linspace(1, 0, int(0.012 * SR))
+    if loop:
+        cut = int(0.002 * SR)
+        fade[:cut], fade[-cut:] = np.linspace(0, 1, cut), np.linspace(1, 0, cut)
+    else:
+        fade[: int(0.004 * SR)] = np.linspace(0, 1, int(0.004 * SR))
+        fade[-int(0.012 * SR):] = np.linspace(1, 0, int(0.012 * SR))
     mix = np.tanh(mix * 0.82 * fade[:, None]) / 0.82
     mix /= max(1.0, np.abs(mix).max() / 0.98)
     raw = build / "mix.wav"

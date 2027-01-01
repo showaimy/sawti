@@ -1,0 +1,17 @@
+{
+  "id": "shadow-guess",
+  "kind": "game",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "lead": 0.2,
+  "tail": 0.5,
+  "music": { "mood": "playful", "bpm": 120, "root": 57 },
+  "beats": [
+    { "id": "a", "say": "Whose shadow is this?", "gap": 2.3 },
+    { "id": "aYes", "say": "An elephant!", "gap": 0.9 },
+    { "id": "b", "say": "And this one?", "gap": 2.3 },
+    { "id": "bYes", "say": "A penguin!", "gap": 0.9 },
+    { "id": "c", "say": "Uh oh. What is that?", "gap": 2.3 },
+    { "id": "cYes", "say": "It is only Inch, with ice cream!", "gap": 0.9 }
+  ]
+}

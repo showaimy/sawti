@@ -42,6 +42,8 @@ def norm(text):
 
 def main():
     build = Path(sys.argv[1]).resolve() / "build"
+    if not json.loads((build / "timing.json").read_text())["beats"]:
+        return print("nothing is said")
     folder = MODELS / NAME
     if not folder.exists():
         with urllib.request.urlopen(f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{NAME}.tar.bz2") as r, tarfile.open(fileobj=r, mode="r|bz2") as z:

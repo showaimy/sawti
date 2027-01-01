@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { difference, labels, plan, script } from '../engine/bar.mjs';
 import { createCanvas, text, watchText, W, H } from '../engine/lib/core.mjs';
+import { due, KINDS } from '../engine/kinds.mjs';
 import { film } from '../engine/lib/shots.mjs';
 import { median, outliers, seconds } from '../engine/trends.mjs';
 
@@ -54,4 +55,13 @@ test('ranks videos by how far they beat their own channel', () => {
   const rest = [10, 10, 20, 10].map((views, i) => ({ id: `r${i}`, views }));
   const r = outliers([{ id: 'a', channelId: 'x', views: 30 }, { id: 'b', channelId: 'x', views: 100 }, { id: 'c', channelId: 'few', views: 999 }], { x: rest, few: rest.slice(0, 2) });
   assert.deepEqual(r.map((v) => [v.id, v.times]), [['b', 10], ['a', 3]]);
+});
+
+test('spreads the kinds over the day and never makes the same one twice running', () => {
+  const made = due([], 10), n = (k) => made.filter((x) => x === k).length;
+  assert.equal(made.length, 10);
+  for (const k of Object.keys(KINDS)) assert.ok(n(k) >= 1, `${k} is missing`);
+  assert.ok(n('game') >= 3 && n('wonder') + n('whatif') <= 2);
+  assert.ok(made.every((k, i) => k !== made[i + 1]));
+  assert.deepEqual(plan(undefined, 24, KINDS.loop), []);
 });
