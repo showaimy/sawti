@@ -1,9 +1,10 @@
 // Saves the channel's public numbers and writes what changed over the last week.
-// usage: node engine/stats.mjs   -> stats/history.json (one snapshot per run) and stats/week.json
+// usage: node engine/stats.mjs   -> stats/history.json (one snapshot per run), stats/week.json and stats/watch.json
 // Needs the same YouTube secrets as publish.mjs. It only reads.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { channel, signIn } from './publish.mjs';
+import { folders, watch } from './watch.mjs';
 
 const API = 'https://www.googleapis.com/youtube/v3', WEEK = 7 * 864e5, SLACK = 3600e3, KEEP = 130; // about four months of daily snapshots
 const TARGET = { subscribers: 1000, views90Days: 20e6 }; // YouTube's entry rule for Shorts channels from 1 February 2027
@@ -59,5 +60,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const w = week(history);
   writeFileSync(file, JSON.stringify(history.slice(-KEEP)) + '\n');
   writeFileSync(path.join(dir, 'week.json'), JSON.stringify(w, null, 2) + '\n');
+  const seen = await watch(token).catch((e) => console.log(e.message)), from = folders(path.resolve(dir, '../videos'));
+  if (seen) writeFileSync(path.join(dir, 'watch.json'), JSON.stringify({ at: w.to, videos: seen.map((v) => ({ folder: from[v.id] ?? null, ...v })) }, null, 2) + '\n');
+  else console.log('no watch numbers: the sign-in lacks yt-analytics.readonly, or the YouTube Analytics API is off');
   console.log(`${w.published} published in 7 days, ${w.viewsThisWeek} views since ${w.from}, ${w.totalViews} in all`);
 }

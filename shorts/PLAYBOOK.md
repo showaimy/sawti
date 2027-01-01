@@ -19,6 +19,8 @@ At the start of a run, if the `to` time in `stats/week.json` is over 20 hours ol
 - Make the other an experiment, in a kind or hook style the channel has not tried.
 - Drop a kind after three clearly weak videos. Under 48 hours or 5 videos of evidence is noise: do not conclude from it.
 
+If `stats/watch.json` exists, read it too. `stayedPercent` low: the first second failed, so change the opening picture and line. `drops`: open that video's `folder`, find what was said and shown at those seconds, name the cause (a repeated idea, a still picture, a number without a picture, the answer given too early) and avoid it in this run's scripts. Say in the commit message which drop you fixed.
+
 Write in the commit message which one was which and why.
 
 ## A video
@@ -52,7 +54,7 @@ Starters, to check like any other idea: how thin the crust is, the largest known
 
 ## 2D or 3D
 
-The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json` was pushed in the last 24 hours and no 3D render is still queued. It takes about 2 hours on 16 machines, so never more than one per run.
+The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json` was pushed in the last 24 hours and no 3D render is still queued. The render takes about 2 hours on 16 machines, so never more than one per run. It happens on GitHub after your push and you do not wait for it, so its length is no reason to skip the day's 3D video. Give it a `publishAt` at least 4 hours away.
 
 **Block it in grey first.** Build the whole 3D video with plain boxes, balls and cylinders at true size, with the final camera and timing, and render one frame in every 10 with `python engine/blender.py videos/<id> still 0 10 20 ... --samples 4 --scale 20`. Look at all of them in order against the script. Only when the shots, sizes and timing tell the story without materials, add detail, materials and light.
  Choose it when light and volume are the point: planets, water, buildings in haze, animals. Use instancing, PBR materials, ray tracing, subdivision surfaces, emission, volumetric light, Rayleigh scattering, motion blur, quaternion camera moves and ACES tone mapping where they serve the shot; feather groom and inverse kinematics only for animals. Aim for under 60 seconds a frame on a 4-core machine, and measure a still before pushing.
@@ -62,7 +64,7 @@ The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json`
 From `shorts/`:
 
 1. `npm ci`, `pip install -r requirements.txt`, `python engine/setup.py` (the voice model). For 3D also `python engine/get_blender.py`.
-2. Research, then write the script. Read it aloud in your head: would a stranger keep watching at second 3, 8 and 15?
+2. Research four topics, not two: when the sources of one disagree, take the next, so the run still ships two good videos. Write ten titles and five first lines for each chosen topic, of different kinds (a question, a contrast, a dare, a wrong belief put right, a plain number), and keep the strongest true one. Then write the script. Read it aloud in your head: would a stranger keep watching at second 3, 8 and 15?
 3. `python engine/voice.py videos/<id>`; for 3D then `python engine/blender.py videos/<id> prepare`; then `node engine/cues.mjs videos/<id>`, `python engine/audio.py videos/<id>`, `python engine/listen.py videos/<id>`.
 4. `node engine/still.mjs videos/<id> 0 1 2.5 ...`: at least 12 moments, including every beat and the middle of every fast move, then **open `build/still.png` and look at it**. Fix overlaps, empty frames, wrong scale and unreadable subjects. Repeat until a critical stranger would find nothing. For 3D, render stills first with `python engine/blender.py videos/<id> still F ...`.
 5. `node --test tests/*.mjs`. Then, for a 2D video, `node engine/render.mjs videos/<id> --draft` and `node engine/check.mjs videos/<id>`: the same gate as the publishing workflow, with the times of any fault. **Never push a `publish.json` that has not passed it.** The usual failure is a picture that stands still for 0.4 s, often under a label or at the end: keep the camera creeping or the subject moving in every hold, right to the last frame.

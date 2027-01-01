@@ -2,9 +2,9 @@
 
 Scale Vertigo Uploads is a private tool. It publishes videos to one YouTube channel, [Scale Vertigo](https://www.youtube.com/@scalevertigo), for the owner of that channel. It is not offered to anyone else.
 
-**What it accesses.** With the owner's permission, it uses YouTube API Services to upload videos to the channel, and to read the channel's name, ID and list of uploads. It reads those to confirm it is on the right channel and not posting a video twice.
+**What it accesses.** With the owner's permission, it uses YouTube API Services to upload videos to the channel, and to read the channel's name, ID and list of uploads. It reads those to confirm it is on the right channel and not posting a video twice. It also reads the channel's view counts and, if the owner allows it, totals from YouTube Analytics: how long videos are watched and at which second viewers leave.
 
-**What it stores.** The access token is kept as an encrypted GitHub Actions secret. The ID, link, visibility and publishing time of each uploaded video are saved in this repository. It collects no data about viewers.
+**What it stores.** The access token is kept as an encrypted GitHub Actions secret. The ID, link, visibility and publishing time of each uploaded video and those channel totals are saved in this repository. It collects no data about individual viewers.
 
 **Who it shares data with.** Nobody. It runs on GitHub Actions and sends data only to YouTube.
 
