@@ -89,6 +89,15 @@ export function ramp(x, stops, alpha = 1) {
 }
 
 // ---------- text ----------
+let seen = null, kind = 'label';
+/** Runs fn and returns the box of every text (and of Inch's face) it drew, in picture pixels: for engine/bar.mjs. */
+export function watchText(fn) { seen = []; try { fn(); return seen; } finally { seen = null; } }
+export function noteBox(c, x0, y0, x1, y1, what) {
+  if (!seen) return;
+  const m = c.getTransform(), at = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+  const xs = at.map((p) => p[0]), ys = at.map((p) => p[1]);
+  seen.push({ kind, alpha: c.globalAlpha, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), ...what });
+}
 export function text(c, str, x, y, { font = 'B800', size = 48, fill = C.white, align = 'center', base = 'alphabetic',
   stroke = 0, strokeColor = 'rgba(6,8,14,0.92)', track = 0, alpha = 1, shadow = 0 } = {}) {
   if (alpha <= 0.003) return 0;
@@ -106,7 +115,8 @@ export function text(c, str, x, y, { font = 'B800', size = 48, fill = C.white, a
   }
   c.fillStyle = fill;
   c.fillText(str, x, y);
-  const w = c.measureText(str).width;
+  const w = c.measureText(str).width, left = x - (align === 'center' ? w / 2 : align === 'right' ? w : 0), top = y - size * (base === 'middle' ? 0.37 : 0.74);
+  noteBox(c, left, top, left + w, top + size * 0.78, { text: str });
   c.restore();
   return w;
 }
@@ -153,6 +163,7 @@ export function drawCaptions(c, t, chunks, { y = 1470, x = 560, size = 92, max =
   c.translate(x, y); c.scale(pop, pop);
   c.globalAlpha *= inv(k.start - 0.01, k.start + 0.05, t);
   let cx = -total() / 2;
+  kind = 'caption';
   for (const w of k.words) {
     const wd = width(c, w.text, font, s, -1), on = t >= w.start - 0.03;
     const hot = on && t < w.end + 0.08;
@@ -163,6 +174,7 @@ export function drawCaptions(c, t, chunks, { y = 1470, x = 560, size = 92, max =
     c.restore();
     cx += wd + gap * (s / size);
   }
+  kind = 'label';
   c.restore();
 }
 

@@ -191,6 +191,8 @@ jobs:
           name: video-${{ steps.name.outputs.id }}
           path: shorts/out/${{ steps.name.outputs.id }}.mp4
           retention-days: 14
+      - name: Check the story, the shots and the labels
+        run: node engine/bar.mjs "${{ matrix.video.dir }}"
       - name: Check
         run: node engine/check.mjs "${{ matrix.video.dir }}"
       - name: Check the sign-in and the channel

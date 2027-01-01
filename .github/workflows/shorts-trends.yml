@@ -1,0 +1,37 @@
+# Finds the children's fact videos that beat their own channels right now (shorts/engine/trends.mjs).
+# Push a change to shorts/stats/trends-ask.txt; the result replaces trends.json on the branch claude/trends, without history.
+name: What is working
+
+on:
+  push:
+    branches: ['claude/focused-dirac-mh8vn8']
+    paths: ['shorts/stats/trends-ask.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-trends
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Read the numbers
+        run: mkdir sheet && node shorts/engine/trends.mjs sheet/trends.json
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Put them on claude/trends
+        run: |
+          cd sheet && git init -q && git checkout -qb claude/trends
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm "What is working"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/trends

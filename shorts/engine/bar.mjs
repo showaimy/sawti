@@ -1,0 +1,94 @@
+// The storytelling half of the gate for children's videos: stops on the faults that make viewers swipe away.
+// check.mjs looks at the finished file; this one looks at the script, the shots and the labels, before any rendering.
+// usage: node engine/bar.mjs videos/<id>   (after voice.py; a 3D video is measured on the frames that exist)
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { createCanvas, loadImage, watchText, W, H } from './lib/core.mjs';
+import { loadVideo, paint, platePath } from './frame.mjs';
+
+const SIZES = ['wide', 'medium', 'close'];
+export const LIMITS = { shots: 5, longest: 5.5, shortest: 1, firstLine: 9, voiceBy: 0.6, words: [30, 75], seconds: [14, 40], title: 50, newPicture: 0.13, opening: 0.02 };
+
+export function script(timing, seconds, title) {
+  const bad = [], count = (b) => b.words.length, first = timing.beats[0], words = timing.beats.reduce((n, b) => n + count(b), 0);
+  if (count(first) > LIMITS.firstLine) bad.push(`the first line has ${count(first)} words, at most ${LIMITS.firstLine}`);
+  if (first.words[0].start > LIMITS.voiceBy) bad.push(`the voice starts at ${first.words[0].start.toFixed(2)} s, at most ${LIMITS.voiceBy}`);
+  if (words < LIMITS.words[0] || words > LIMITS.words[1]) bad.push(`${words} spoken words, should be ${LIMITS.words.join(' to ')}`);
+  if (seconds < LIMITS.seconds[0] || seconds > LIMITS.seconds[1]) bad.push(`it runs ${seconds.toFixed(1)} s, should be ${LIMITS.seconds.join(' to ')}`);
+  if (title && title.length > LIMITS.title) bad.push(`the title has ${title.length} characters, at most ${LIMITS.title}`);
+  return bad;
+}
+
+export function plan(shots, seconds) {
+  if (!shots?.length) return ['the scene returns no shots: build it with film() from engine/lib/shots.mjs, or return shots: [{ t, size }, ...]'];
+  const bad = [], at = (i) => `shot ${i + 1} (${shots[i].t.toFixed(1)} s)`;
+  if (shots.length < LIMITS.shots) bad.push(`${shots.length} shots, at least ${LIMITS.shots}`);
+  if (shots[0].t !== 0) bad.push('the first shot must start at 0');
+  shots.forEach((s, i) => {
+    const long = (shots[i + 1]?.t ?? seconds) - s.t;
+    if (!SIZES.includes(s.size)) bad.push(`${at(i)} needs a size: ${SIZES.join(', ')}`);
+    if (long > LIMITS.longest) bad.push(`${at(i)} lasts ${long.toFixed(1)} s, at most ${LIMITS.longest}`);
+    if (long < LIMITS.shortest) bad.push(`${at(i)} lasts ${long.toFixed(1)} s, at least ${LIMITS.shortest}`);
+    if (i && s.size === shots[i - 1].size) bad.push(`${at(i)} is ${s.size} like the one before it`);
+  });
+  return bad;
+}
+
+const share = (a, b) => { // how much of box a lies under box b
+  const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+  return w > 0 && h > 0 ? (w * h) / ((a.x1 - a.x0) * (a.y1 - a.y0)) : 0;
+};
+export function labels(boxes, t) {
+  const on = boxes.filter((b) => b.alpha > 0.5 && b.x1 > 0 && b.x0 < W && b.y1 > 0 && b.y0 < H), bad = new Set(), when = `at ${t.toFixed(1)} s`;
+  const texts = on.filter((b) => b.kind !== 'face'), faces = on.filter((b) => b.kind === 'face');
+  for (const b of texts) {
+    const right = b.y1 > 900 ? 1000 : 1050;
+    if (b.x0 < 30 || b.x1 > right || b.y0 < 120 || b.y1 > 1560) bad.add(`"${b.text}" is outside the safe area ${when}`);
+    if (faces.some((f) => share(b, f) > 0.15)) bad.add(`"${b.text}" covers Inch's face ${when}`);
+    for (const o of texts) if (o !== b && o.text !== b.text && !(o.kind === 'caption' && b.kind === 'caption') && share(b, o) > 0.12) bad.add(`"${b.text}" overlaps "${o.text}" ${when}`);
+  }
+  return [...bad];
+}
+
+const SW = 36, SH = 64, small = createCanvas(SW, SH);
+function pixels(canvas) {
+  const c = small.getContext('2d');
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(canvas, 0, 0, SW, SH);
+  return c.getImageData(0, 0, SW, SH).data.slice();
+}
+/** 0: the same picture, 1: black against white. */
+export function difference(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.length; i++) if (i % 4 !== 3) n += Math.abs(a[i] - b[i]);
+  return n / (a.length * 0.75 * 255);
+}
+
+async function pictures(video) {
+  const { scene, duration } = video, k = createCanvas(W, H), c = k.getContext('2d'), fps = video.fps ?? 60, bad = [];
+  const look = async (t, captions = false) => {
+    const plate = video.blender ? await loadImage(platePath(video, Math.round(t * fps))) : undefined;
+    const boxes = watchText(() => paint(c, captions ? video : { ...video, chunks: [] }, t, fps, plate));
+    return { boxes, px: pixels(k) };
+  };
+  const mids = scene.shots.map((s, i) => (s.t + (scene.shots[i + 1]?.t ?? duration)) / 2), views = [];
+  for (const t of mids) views.push((await look(t)).px);
+  const change = views.slice(1).map((v, i) => difference(views[i], v));
+  change.forEach((d, i) => { if (d < LIMITS.newPicture) bad.push(`shots ${i + 1} and ${i + 2} look alike (${d.toFixed(3)}, at least ${LIMITS.newPicture}): change the place, the distance or the angle`); });
+  const open = difference((await look(0)).px, (await look(0.7)).px);
+  if (open < LIMITS.opening) bad.push(`hardly anything moves in the first 0.7 s (${open.toFixed(4)}, at least ${LIMITS.opening})`);
+  for (let t = 0.4; t < duration; t += 0.8) bad.push(...labels((await look(t, true)).boxes, t));
+  console.log(`picture change between shots: ${change.map((d) => d.toFixed(3)).join(' ')}; opening ${open.toFixed(4)}`);
+  return bad;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const dir = process.argv[2], file = path.join(dir, 'publish.json');
+  const publish = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  if (publish && !publish.madeForKids) { console.log('not a children\'s video: nothing to check'); process.exit(0); }
+  const video = await loadVideo(dir);
+  const bad = [...script(video.timing, video.duration, publish?.title), ...plan(video.scene.shots, video.duration)];
+  if (video.scene.shots?.length) bad.push(...await pictures(video));
+  if (bad.length) { console.error(`below the bar:\n- ${bad.join('\n- ')}`); process.exit(1); }
+  console.log(`${video.meta.id}: ${video.scene.shots.length} shots, above the bar`);
+}

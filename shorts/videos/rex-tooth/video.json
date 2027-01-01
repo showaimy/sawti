@@ -1,0 +1,18 @@
+{
+  "id": "rex-tooth",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lead": 0.25,
+  "tail": 0.5,
+  "music": { "mood": "playful", "bpm": 108, "root": 55 },
+  "beats": [
+    { "id": "rock", "say": "This rock is as tall as Inch!", "gap": 0.5 },
+    { "id": "no", "say": "Wait. That is not a rock.", "gap": 0.5 },
+    { "id": "tooth", "say": "It is a tooth!", "gap": 0.8 },
+    { "id": "who", "say": "Who has a tooth this big?", "gap": 0.9 },
+    { "id": "rex", "say": "Tyrannosaurus rex!", "gap": 1.0 },
+    { "id": "many", "say": "He had almost sixty teeth.", "gap": 0.7 },
+    { "id": "new", "say": "When one fell out, a new one grew!", "gap": 0.8 },
+    { "id": "end", "say": "Now, that needs a big pillow!", "gap": 0.6 }
+  ]
+}

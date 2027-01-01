@@ -8,6 +8,7 @@
 //   tape   : length in pixels of the tape tongue-tail pulled out to the right (0 = a small curled tail).
 //   tapeDir: radians for the tape direction (0 = right, negative = up). t: seconds, for tiny idle motion.
 import { Path2D } from '@napi-rs/canvas';
+import { noteBox } from './core.mjs';
 
 const Y = '#FFD23F', Y_LIGHT = '#FFE680', Y_DARK = '#E9A800', INK = '#3A2410', EYE = '#2B1B12', CHEEK = '#FF8F7A';
 const ARMS = {
@@ -97,6 +98,7 @@ export function drawInch(c, o = {}) {
   // a shine
   c.save(); c.globalAlpha = 0.5; c.fillStyle = '#FFFBE0'; c.beginPath(); c.ellipse(-R * 0.5, -R * 0.58, R * 0.16, R * 0.09, -0.6, 0, 7); c.fill(); c.restore();
   face(c, s, R, { look, mood, blink });
+  noteBox(c, -R * 0.6, -R * 0.5, R * 0.6, R * 0.6, { kind: 'face' });
   c.restore();
   if (armsFront) drawArms();
   c.restore();
