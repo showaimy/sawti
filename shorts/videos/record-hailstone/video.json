@@ -1,0 +1,19 @@
+{
+  "id": "record-hailstone",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 92, "root": 43 },
+  "beats": [
+    { "id": "hook", "say": "A hailstone this big fell from the sky.", "gap": 0.35 },
+    { "id": "where", "say": "Vivian, South Dakota. July, 2010.", "gap": 0.45 },
+    { "id": "size", "say": "Eight inches across. [[20 cm|Twenty centimeters.]]", "gap": 0.5 },
+    { "id": "tennis", "say": "A tennis ball is [[6.7 cm|six point seven.]]", "gap": 0.4 },
+    { "id": "base", "say": "A baseball, [[7.4 cm|seven point four.]]", "gap": 0.4 },
+    { "id": "volley", "say": "This is nearly a volleyball.", "gap": 0.5 },
+    { "id": "weigh", "say": "It weighed almost [[2 lb|two pounds.]]", "gap": 0.5 },
+    { "id": "rec", "say": "The biggest ever recorded in America.", "gap": 0.6 },
+    { "id": "end", "say": "Nearly a volleyball, falling from the sky.", "gap": 0.9 }
+  ]
+}
