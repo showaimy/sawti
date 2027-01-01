@@ -11,7 +11,8 @@ const API = 'https://www.googleapis.com/youtube/v3', DAY = 864e5;
 const SEARCHES = ['animal facts for kids', 'how big is size comparison for kids', 'space planets for kids', 'dinosaurs for kids facts', 'science for kids animation', 'ocean animals for kids', 'what if for kids animation'];
 const SINCE = 60, CHANNELS = 60, LEAST = 4, LONGEST = 180;
 
-export const seconds = (iso) => { const [, h = 0, m = 0, s = 0] = iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/) ?? [, 1e6]; return +h * 3600 + +m * 60 + +s; };
+export const seconds = (iso = 'PT0S') => { // a planned live stream has no length yet
+  const [, h = 0, m = 0, s = 0] = iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/) ?? [, 1e6]; return +h * 3600 + +m * 60 + +s; };
 export function median(list) { const s = [...list].sort((a, b) => a - b), i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; }
 
 /** Each video against the median of its channel's other videos; channels with too few of them are left out. */

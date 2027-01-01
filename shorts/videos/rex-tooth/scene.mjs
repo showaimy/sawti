@@ -140,8 +140,8 @@ export default async function ({ timing, beat }) {
     { t: cutAt(b.tooth), size: 'close', cam: [[1, 560, 880], [1.14, 600, 860]], draw: (c, t) => { // the dust flies off: a clean tooth
       fill(c, gradient(c, 0, 1500, '#FFB84D', '#FFE08A')); c.save(); c.translate(700, 800); c.rotate(t * 0.25); c.fillStyle = 'rgba(255,255,255,0.28)'; for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-170, -1900); c.lineTo(170, -1900); c.fill(); } c.restore();
       const k = smooth(tTooth - 0.25, tTooth + 0.15, t), pop = 1 + 0.07 * Math.sin(Math.PI * inv(tTooth, tTooth + 0.3, t));
-      drawInch(c, { x: 250, y: 1660, size: 1000, t, mood: k > 0.5 ? 'amazed' : 'puzzled', look: [0.9, -0.3], arms: k > 0.5 ? 'up' : 'hips', shadow: false, lean: -0.05 * k });
-      tooth(c, 790, 1640, 1230 * pop, { rock: 1 - k, rot: 0.06, shine: inv(tTooth + 0.1, tTooth + 0.75, t) });
+      drawInch(c, { x: 250, y: 1560, size: 1000, t, mood: k > 0.5 ? 'amazed' : 'puzzled', look: [0.9, -0.3], arms: k > 0.5 ? 'up' : 'hips', shadow: false, lean: -0.05 * k });
+      tooth(c, 790, 1545, 1000 * 1.13 * pop, { rock: 1 - k, rot: 0.06, shine: inv(tTooth + 0.1, tTooth + 0.75, t) });
       dust(c, 790, 900, inv(tTooth - 0.2, tTooth + 0.8, t), 16, 120); for (const [x, y, o] of [[650, 560, 0.2], [960, 760, 0.4], [700, 980, 0.6]]) sparkle(c, x, y, 70, inv(tTooth + o, tTooth + o + 0.6, t));
     } },
     { t: cutAt(b.who), size: 'medium', into: 'push', cam: [[1, 540, 930], [1.1, 500, 950]], draw: (c, t) => { // the jungle; something heavy is walking
