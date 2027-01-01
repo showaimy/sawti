@@ -1,0 +1,17 @@
+{
+  "id": "billion-seconds",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "tail": 0.0,
+  "music": { "mood": "deep", "bpm": 100, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "A billion seconds ago, it was 1995.", "gap": 0.5 },
+    { "id": "mil", "say": "A million seconds is just [[11.6 days|eleven and a half days.]]", "gap": 0.5 },
+    { "id": "bil", "say": "A billion seconds is [[31.7 years|thirty-two years.]]", "gap": 0.55 },
+    { "id": "tril", "say": "A trillion seconds is [[31,700 years|thirty-one thousand years.]]", "gap": 0.5 },
+    { "id": "mam", "say": "Mammoths walked the Earth. Nobody had farmed a single field.", "gap": 0.55 },
+    { "id": "gap", "say": "Each zero is a different world.", "gap": 0.55 },
+    { "id": "end", "say": "A billion seconds ago, 1995. A trillion, the Ice Age.", "gap": 0.9 }
+  ]
+}
