@@ -1,0 +1,17 @@
+{
+  "id": "follow-the-bucket",
+  "kind": "game",
+  "voice": "af_heart",
+  "speed": 0.96,
+  "lead": 0.15,
+  "tail": 0.5,
+  "music": { "mood": "playful", "bpm": 112, "root": 55 },
+  "beats": [
+    { "id": "a", "say": "Where is the starfish?", "gap": 5.4 },
+    { "id": "aYes", "say": "Under the blue one!", "gap": 0.7 },
+    { "id": "b", "say": "Now the frog. Follow the pot!", "gap": 5.9 },
+    { "id": "bYes", "say": "The pink one!", "gap": 0.7 },
+    { "id": "c", "say": "Last one. Where is Inch?", "gap": 6.2 },
+    { "id": "cYes", "say": "Peekaboo! Here I am!", "gap": 0.5 }
+  ]
+}
