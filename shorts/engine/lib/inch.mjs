@@ -11,7 +11,7 @@ import { Path2D } from '@napi-rs/canvas';
 
 const Y = '#FFD23F', Y_LIGHT = '#FFE680', Y_DARK = '#E9A800', INK = '#3A2410', EYE = '#2B1B12', CHEEK = '#FF8F7A';
 const ARMS = {
-  down: [0.25, -0.25], up: [2.6, -2.6], point: [0.2, -1.55], wave: [0.3, -2.5], hips: [1.1, -1.1], hug: [1.5, -1.5], cheer: [2.3, -2.3],
+  down: [0.25, -0.25], up: [2.6, -2.6], point: [0.2, -1.55], wave: [0.3, -2.5], hips: [0.55, -0.55], hug: [-0.9, 0.9], cheer: [2.3, -2.3],
 };
 
 function tapeStrip(c, x0, y0, len, dir, w, ticks = true) {
@@ -130,7 +130,7 @@ function face(c, s, R, { look, mood, blink }) {
     if (mood === 'amazed') { dy = -er * 0.35; a0 = a1 = 0; }
     else if (mood === 'puzzled') { if (sgn > 0) { dy = -er * 0.45; a0 = -0.15; a1 = 0.15; } else { dy = er * 0.05; a0 = 0.25; a1 = -0.1; } }
     else if (mood === 'scared') { a0 = sgn * -0.35; a1 = sgn * 0.35; dy = -er * 0.2; }
-    else if (mood === 'proud') { dy = -er * 0.1; a0 = sgn * 0.12; a1 = sgn * -0.12; }
+    else if (mood === 'proud') { dy = -er * 0.3; a0 = sgn * -0.08; a1 = sgn * 0.08; } // inner ends down would read as angry
     else if (mood === 'sleepy') { dy = er * 0.5; a0 = a1 = 0; }
     else { dy = -er * 0.1; a0 = sgn * -0.08; a1 = sgn * 0.08; }
     c.beginPath(); c.moveTo(-er * 0.6, dy + a0 * er * 2); c.quadraticCurveTo(0, dy - er * 0.22, er * 0.6, dy + a1 * er * 2); c.stroke();
