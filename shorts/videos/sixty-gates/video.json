@@ -1,0 +1,17 @@
+{
+  "id": "sixty-gates",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "tail": 0.0,
+  "music": { "mood": "wonder", "bpm": 104, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "This bridge is [[165 km|165 kilometers]] long.", "gap": 0.45 },
+    { "id": "rail", "say": "A railway in China, over lakes, canals and rice fields.", "gap": 0.5 },
+    { "id": "gg", "say": "The Golden Gate is [[2.7 km|two point seven.]]", "gap": 0.5 },
+    { "id": "line", "say": "Line up sixty of them, end to end.", "gap": 0.45 },
+    { "id": "still", "say": "And the train is still on the same bridge.", "gap": 0.5 },
+    { "id": "half", "say": "A bullet train needs about half an hour to cross.", "gap": 0.6 },
+    { "id": "end", "say": "Sixty Golden Gates. One bridge.", "gap": 0.9 }
+  ]
+}
