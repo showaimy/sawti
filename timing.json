@@ -1,0 +1,325 @@
+{
+ "duration": 19.141,
+ "beats": [
+  {
+   "id": "rock",
+   "start": 0.25,
+   "end": 1.999,
+   "words": [
+    {
+     "text": "This",
+     "say": "This",
+     "start": 0.369,
+     "end": 0.519
+    },
+    {
+     "text": "rock",
+     "say": "rock",
+     "start": 0.569,
+     "end": 0.819
+    },
+    {
+     "text": "is",
+     "say": "is",
+     "start": 0.844,
+     "end": 0.919
+    },
+    {
+     "text": "as",
+     "say": "as",
+     "start": 0.969,
+     "end": 1.069
+    },
+    {
+     "text": "tall",
+     "say": "tall",
+     "start": 1.144,
+     "end": 1.369
+    },
+    {
+     "text": "as",
+     "say": "as",
+     "start": 1.419,
+     "end": 1.519
+    },
+    {
+     "text": "Inch!",
+     "say": "Inch!",
+     "start": 1.594,
+     "end": 1.999
+    }
+   ]
+  },
+  {
+   "id": "no",
+   "start": 2.499,
+   "end": 4.189,
+   "words": [
+    {
+     "text": "Wait.",
+     "say": "Wait.",
+     "start": 2.622,
+     "end": 2.997
+    },
+    {
+     "text": "That",
+     "say": "That",
+     "start": 3.137,
+     "end": 3.287
+    },
+    {
+     "text": "is",
+     "say": "is",
+     "start": 3.312,
+     "end": 3.412
+    },
+    {
+     "text": "not",
+     "say": "not",
+     "start": 3.462,
+     "end": 3.597
+    },
+    {
+     "text": "a",
+     "say": "a",
+     "start": 3.597,
+     "end": 3.687
+    },
+    {
+     "text": "rock.",
+     "say": "rock.",
+     "start": 3.737,
+     "end": 4.189
+    }
+   ]
+  },
+  {
+   "id": "tooth",
+   "start": 4.689,
+   "end": 5.799,
+   "words": [
+    {
+     "text": "It",
+     "say": "It",
+     "start": 4.827,
+     "end": 4.952
+    },
+    {
+     "text": "is",
+     "say": "is",
+     "start": 5.002,
+     "end": 5.102
+    },
+    {
+     "text": "a",
+     "say": "a",
+     "start": 5.127,
+     "end": 5.177
+    },
+    {
+     "text": "tooth!",
+     "say": "tooth!",
+     "start": 5.252,
+     "end": 5.799
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "start": 6.599,
+   "end": 8.071,
+   "words": [
+    {
+     "text": "Who",
+     "say": "Who",
+     "start": 6.714,
+     "end": 6.814
+    },
+    {
+     "text": "has",
+     "say": "has",
+     "start": 6.864,
+     "end": 6.989
+    },
+    {
+     "text": "a",
+     "say": "a",
+     "start": 7.014,
+     "end": 7.064
+    },
+    {
+     "text": "tooth",
+     "say": "tooth",
+     "start": 7.139,
+     "end": 7.364
+    },
+    {
+     "text": "this",
+     "say": "this",
+     "start": 7.414,
+     "end": 7.564
+    },
+    {
+     "text": "big?",
+     "say": "big?",
+     "start": 7.614,
+     "end": 8.071
+    }
+   ]
+  },
+  {
+   "id": "rex",
+   "start": 8.971,
+   "end": 10.336,
+   "words": [
+    {
+     "text": "Tyrannosaurus",
+     "say": "Tyrannosaurus",
+     "start": 9.072,
+     "end": 9.797
+    },
+    {
+     "text": "rex!",
+     "say": "rex!",
+     "start": 9.847,
+     "end": 10.336
+    }
+   ]
+  },
+  {
+   "id": "many",
+   "start": 11.336,
+   "end": 12.872,
+   "words": [
+    {
+     "text": "He",
+     "say": "He",
+     "start": 11.451,
+     "end": 11.526
+    },
+    {
+     "text": "had",
+     "say": "had",
+     "start": 11.551,
+     "end": 11.651
+    },
+    {
+     "text": "almost",
+     "say": "almost",
+     "start": 11.676,
+     "end": 11.976
+    },
+    {
+     "text": "sixty",
+     "say": "sixty",
+     "start": 12.026,
+     "end": 12.326
+    },
+    {
+     "text": "teeth.",
+     "say": "teeth.",
+     "start": 12.401,
+     "end": 12.872
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "start": 13.572,
+   "end": 15.471,
+   "words": [
+    {
+     "text": "When",
+     "say": "When",
+     "start": 13.687,
+     "end": 13.787
+    },
+    {
+     "text": "one",
+     "say": "one",
+     "start": 13.812,
+     "end": 13.962
+    },
+    {
+     "text": "fell",
+     "say": "fell",
+     "start": 14.012,
+     "end": 14.162
+    },
+    {
+     "text": "out,",
+     "say": "out,",
+     "start": 14.212,
+     "end": 14.612
+    },
+    {
+     "text": "a",
+     "say": "a",
+     "start": 14.662,
+     "end": 14.712
+    },
+    {
+     "text": "new",
+     "say": "new",
+     "start": 14.762,
+     "end": 14.862
+    },
+    {
+     "text": "one",
+     "say": "one",
+     "start": 14.887,
+     "end": 15.012
+    },
+    {
+     "text": "grew!",
+     "say": "grew!",
+     "start": 15.062,
+     "end": 15.471
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "start": 16.271,
+   "end": 18.041,
+   "words": [
+    {
+     "text": "Now,",
+     "say": "Now,",
+     "start": 16.415,
+     "end": 16.815
+    },
+    {
+     "text": "that",
+     "say": "that",
+     "start": 16.865,
+     "end": 17.015
+    },
+    {
+     "text": "needs",
+     "say": "needs",
+     "start": 17.04,
+     "end": 17.215
+    },
+    {
+     "text": "a",
+     "say": "a",
+     "start": 17.24,
+     "end": 17.265
+    },
+    {
+     "text": "big",
+     "say": "big",
+     "start": 17.315,
+     "end": 17.49
+    },
+    {
+     "text": "pillow!",
+     "say": "pillow!",
+     "start": 17.54,
+     "end": 18.041
+    }
+   ]
+  }
+ ]
+}
