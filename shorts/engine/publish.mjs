@@ -36,10 +36,11 @@ export async function alreadyUp(token, uploads, title) {
 export function details(p) {
   if (!p.title || p.title.length > 100 || /[<>]/.test(p.title)) throw new Error('the title must be 1 to 100 characters without < or >');
   if (!p.description || Buffer.byteLength(p.description) > 5000) throw new Error('the description must be 1 to 5000 bytes');
+  if (typeof p.madeForKids !== 'boolean') throw new Error('publish.json must say "madeForKids": true or false'); // COPPA: the audience is never a default
   const later = p.publishAt && new Date(p.publishAt) > new Date();
   return {
     snippet: { title: p.title, description: p.description, tags: p.tags ?? [], categoryId: EDUCATION, defaultLanguage: 'en', defaultAudioLanguage: 'en' },
-    status: { privacyStatus: later ? 'private' : 'public', ...(later && { publishAt: new Date(p.publishAt).toISOString() }), selfDeclaredMadeForKids: false },
+    status: { privacyStatus: later ? 'private' : 'public', ...(later && { publishAt: new Date(p.publishAt).toISOString() }), selfDeclaredMadeForKids: p.madeForKids },
   };
 }
 

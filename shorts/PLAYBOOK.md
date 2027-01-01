@@ -1,8 +1,10 @@
 # Making Scale Vertigo Shorts
 
-The channel shows one astonishing true comparison per Short, at true scale. The owner has approved publishing finished videos on @scalevertigo without asking. Target: 10 a day, made as 2 per run, 5 runs a day.
+**Since 1 January 2027 this is a children's channel**, by the owner's decision: curious children of 5 to 8, in simple English. Each Short is one tiny true story about how big, small, fast or deep something in the world is, told with the channel's own character, Inch. The owner has approved publishing finished videos on @scalevertigo without asking. Target: 10 a day, made as 2 per run, 5 runs a day.
 
-Two good videos beat ten thin ones: YouTube stops paying and recommending channels that post repetitive, templated videos. If a video is not good enough, ship one and say why.
+The videos in the repo without `"madeForKids": true` in `publish.json` are the old, grown-up kind. Learn the code from them, not the tone, the dark look or the pace.
+
+Two good videos beat ten thin ones: YouTube stops paying and recommending children's channels that look mass-produced or are hard to follow. If a video is not good enough, ship one and say why.
 
 ## The goal
 
@@ -14,7 +16,7 @@ Reach it honestly: no bought views or subscribers, no engagement bait, no mislea
 
 ## Learn before you make
 
-At the start of a run, if the `to` time in `stats/week.json` is over 20 hours old, write the time into `stats/ask.txt`, push it, and wait up to 3 minutes for the "Channel numbers" workflow. Then read `stats/week.json` and compare videos of a similar age, by views per day since they were published:
+At the start of a run, if the `to` time in `stats/week.json` is over 20 hours old, write the time into `stats/ask.txt`, push it, and wait up to 3 minutes for the "Channel numbers" workflow. Then read `stats/week.json` and compare children's videos of a similar age with each other, by views per day since they were published (the old kind had another audience, so it proves nothing here):
 - Make one video of the run on what is working: the same kind of question, hook or feeling as the strongest videos, with a new subject. Never the same topic or a reskin.
 - Make the other an experiment, in a kind or hook style the channel has not tried.
 - Drop a kind after three clearly weak videos. Under 48 hours or 5 videos of evidence is noise: do not conclude from it.
@@ -29,32 +31,42 @@ Write in the commit message which one was which and why.
 - `video.json`: voice, music and the script in beats. `[[shown|spoken]]` shows one thing in the captions and says another.
 - `scene.mjs`: the picture, the sharp overlay, the sound cues and the music sections. A 2D video exports `draw`, `overlay`, `cues`, `sections`, `captions`, `shutter`.
 - `scene.py`: only for 3D videos (`"renderer": "blender"`, `"fps": 30`); its `scene.mjs` then has no `draw`.
-- `publish.json`: `title`, `description`, `tags`, `publishAt`. **Pushing it is what publishes the video.**
+- `publish.json`: `title`, `description`, `tags`, `publishAt`. It must also say `"madeForKids": true`: children are the audience, US law (COPPA) requires saying so, and the upload stops without the field. **Pushing it is what publishes the video.**
 
 Learn the craft from `ocean-depth` and `trillion-dollars` (2D) and `water-ball` (3D). Shared code is in `engine/lib/` and `engine/bl/kit.py`. Add a helper there only when two videos need it.
 
+## Inch
+
+Inch is a small round creature made from a yellow measuring tape: a soft, coiled yellow body with tick marks around its edge, two big dark eyes, a little mouth, short arms and legs, and a tape tongue-tail it pulls out to measure things. Curious, kind, brave, easily amazed, sometimes wrong, never mean. It is our own design: no resemblance to any existing character or toy.
+
+Inch is drawn by `engine/lib/inch.mjs` (`drawInch(c, { x, y, size, look, mood, blink, squash, lean, arms, tape })`, with moods happy, amazed, puzzled, scared, proud, sleepy). If that file does not exist yet, making it is the first job of this run: build it, draw a sheet of every mood and pose, **look at it**, and keep improving until a child would want it as a toy. After that every video uses it unchanged, so Inch always looks the same. For 3D, do the same once in `engine/bl/inch.py`.
+
+Inch acts in every shot: it blinks, looks at what matters, leans before it moves, squashes when it lands, and reacts to each surprise. It is never a sticker in a corner. Inch is 30 cm tall, and is drawn at that true size beside things whenever both are in one shot; when a shot cannot do that, cut to a separate one.
+
 ## The bar
 
-1. **True.** Every number comes from a primary or authoritative source (NASA, USGS, NOAA, a record body, a paper), checked in this run with a web search, two sources when they could disagree. List figures and sources at the top of `scene.mjs`. The picture uses the same numbers: if a thing is 3.2 times taller, it is drawn 3.2 times taller. If something cannot be to scale, say so on screen. No guesses, no "scientists say".
-2. **Hook in the first second.** The first frame already shows the subject and movement, and the first line is under 9 words. No greeting, no "did you know".
-3. **One idea that escalates**, one surprise near the end, and a last line that flows back into the first so it loops.
-4. **18 to 38 seconds**, 45 to 95 spoken words, simple English, short sentences.
-5. **Looks made, not generated.** Each video gets its own setting, palette, light and drawn subjects. Do not reskin the previous one. Subjects must be recognisable as silhouettes without their label.
-6. **Readable on a phone.** Nothing important above y 120, below y 1560 or right of x 1000 between y 900 and 1560 (YouTube's buttons). Labels never overlap each other, the captions or the tape. The picture always moves.
-7. **Show the thing.** Draw what the words name: say dinosaurs, show one. A chart, clock or bar with labels is not a video on its own, and the main picture changes at least every 3 seconds.
-8. **One number at a time.** A readout must agree with the voice and the caption. `kola-borehole` showed "DEPTH 6,200 m" (the camera's depth) while the voice said 12,262 m: hide a gauge whenever it is not the point.
-9. **Shots, not one long glide.** Plan 6 to 10 shots before drawing: a wide one for the scale, a low one looking up, a close one on a detail, a move past the subject. Neighbouring shots differ in angle or distance, and an action carries one into the next (what falls out of one shot lands in the next). Put something with a body in the scene, a person, animal or vehicle, and let it react or do something unexpected once: a small joke is welcome, a false size is not.
-10. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. No real private people, tragedies as entertainment, politics, medical advice or gore.
+1. **True.** Every number comes from a primary or authoritative source (NASA, USGS, NOAA, a museum, a record body, a paper), checked in this run with a web search, two sources when they could disagree. List figures and sources at the top of `scene.mjs`. The picture uses the same numbers: if a thing is 3.2 times taller, it is drawn 3.2 times taller. Simple is fine, wrong is not.
+2. **A story with a beginning, a middle and an end.** Inch wants to know something, tries, gets a surprise, finds out. One question, one answer, and the child can say at the end what they learned.
+3. **Clear from the first second.** The first frame shows Inch, the subject and movement, and the first line is a question or a small problem of under 9 words. Understandable with the sound off.
+4. **20 to 40 seconds**, 40 to 75 spoken words, sentences of 8 words or fewer, words a six-year-old knows. Explain or avoid anything else. Warm, calm voice: `af_heart` at speed 0.9 to 0.96, with a real pause after each new idea.
+5. **Numbers a child can feel.** At most two in a video, and never one alone: "as long as three buses", "heavier than your whole class". Count along on screen when it is ten or fewer.
+6. **Bright and friendly.** Daylight colours, round shapes, soft shadows, big clear subjects, one thing to look at at a time. Each video gets its own setting, palette and drawn subjects: never the same story with a new noun. Use light, playful music in a major key (add a `playful` mood to `engine/audio.py` once) and soft sounds; nothing loud or sudden.
+7. **Gentle movement.** The picture always moves, a shot lasts 3 to 6 seconds, and there are no flashes, strobing, hard shakes or frantic cuts. Plan 5 to 8 shots that differ in distance and angle, each leading into the next.
+8. **Readable on a phone.** Nothing important above y 120, below y 1560 or right of x 1000 between y 900 and 1560 (YouTube's buttons). Labels never overlap each other, Inch, the captions or the tape. At most three words in a label.
+9. **Show the thing.** Draw what the words name. A readout must agree with the voice and the caption.
+10. **Kind and safe.** Nothing frightening, violent, gross or sad; no death, no predators catching prey, no disasters, no bodies or toilets for shock. Inch never does something a child could copy and be hurt by (climbing, fire, water alone, roads, eating unknown things) unless it is plainly impossible, like standing on Saturn. Differences between people are never the joke.
+11. **Nothing to sell or click.** No brands, products, food advertising or known characters, no "subscribe", "like" or "comment", no links addressed to children, no asking for names, ages or photos.
+12. **Original.** No logos, characters, footage, music or images from elsewhere, except the public NASA maps already in `node_modules`. Titles promise only what the video teaches, without capitals for shouting or keyword lists.
 
 ## Topics
 
-Check `videos/*/video.json` and `git log` first: never repeat a topic, and do not make two of the same kind in a run. Rotate: space, ocean, buildings, animals, microscopic, time, speed, money, energy, weather, geology, the human body, history.
+Check `videos/*/video.json` and `git log` first: never repeat a children's topic, and do not make two of the same kind in a run. An old grown-up topic may be told again as a new story for children. Rotate: animals, dinosaurs, space, the sea, trees and plants, tiny things, big machines, buildings, weather, the body, time, speed.
 
-Starters, to check like any other idea: how thin the crust is, the largest known star against the Sun, a neutron star over a city, the deepest hole ever drilled, a blue whale's heart, a grain of sand down to an atom, all of history as one day, the speed of light around the Earth, the tallest wave recorded, Olympus Mons against Everest, how high planes, balloons and satellites really fly, the largest dinosaur in a street, how much gold exists, the oldest living things as a timeline, a lightning bolt's length, the emptiness between galaxies, how deep the roots, mines and subways go, the fastest animal against machines.
+Starters, to check like any other idea: how many children tall is a giraffe, could you fit inside a blue whale's heart, how far can a flea jump if it were your size, how big is a dinosaur egg, would Earth fit in Jupiter's spot, how long would it take to walk to the Moon, how small is an ant's baby, how tall is the tallest tree, how heavy is a cloud, how fast is a snail, how deep do whales dive, how big was the biggest flying animal, how many steps around the Earth, how long is a day on other planets, how big is a raindrop really, how much does an elephant eat in a day.
 
 ## 2D or 3D
 
-The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json` was pushed in the last 24 hours and no 3D render is still queued. The render takes about 2 hours on 16 machines, so never more than one per run. It happens on GitHub after your push and you do not wait for it, so its length is no reason to skip the day's 3D video. Give it a `publishAt` at least 4 hours away.
+The owner wants the 3D look: once `engine/lib/inch.mjs` and three 2D children's videos exist, make **one 3D video a day** if no 3D `publish.json` was pushed in the last 24 hours and no 3D render is still queued. The render takes about 2 hours on 16 machines, so never more than one per run. It happens on GitHub after your push and you do not wait for it, so its length is no reason to skip the day's 3D video. Give it a `publishAt` at least 4 hours away.
 
 **Block it in grey first.** Build the whole 3D video with plain boxes, balls and cylinders at true size, with the final camera and timing, and render one frame in every 10 with `python engine/blender.py videos/<id> still 0 10 20 ... --samples 4 --scale 20`. Look at all of them in order against the script. Only when the shots, sizes and timing tell the story without materials, add detail, materials and light.
  Choose it when light and volume are the point: planets, water, buildings in haze, animals. Use instancing, PBR materials, ray tracing, subdivision surfaces, emission, volumetric light, Rayleigh scattering, motion blur, quaternion camera moves and ACES tone mapping where they serve the shot; feather groom and inverse kinematics only for animals. Aim for under 60 seconds a frame on a 4-core machine, and measure a still before pushing.
@@ -64,11 +76,11 @@ The owner wants the 3D look: make **one 3D video a day** if no 3D `publish.json`
 From `shorts/`:
 
 1. `npm ci`, `pip install -r requirements.txt`, `python engine/setup.py` (the voice model). For 3D also `python engine/get_blender.py`.
-2. Research four topics, not two: when the sources of one disagree, take the next, so the run still ships two good videos. Write ten titles and five first lines for each chosen topic, of different kinds (a question, a contrast, a dare, a wrong belief put right, a plain number), and keep the strongest true one. Then write the script. Read it aloud in your head: would a stranger keep watching at second 3, 8 and 15?
+2. Research four topics, not two: when the sources of one disagree, take the next, so the run still ships two good videos. Write ten titles and five first lines for each chosen topic, of different kinds (a question, a contrast, a dare, a wrong belief put right, a plain number), and keep the strongest true one. Then write the script. Read it aloud in your head: would a six-year-old understand every word, and want to know what happens at second 3, 8 and 15?
 3. `python engine/voice.py videos/<id>`; for 3D then `python engine/blender.py videos/<id> prepare`; then `node engine/cues.mjs videos/<id>`, `python engine/audio.py videos/<id>`, `python engine/listen.py videos/<id>`.
 4. `node engine/still.mjs videos/<id> 0 1 2.5 ...`: at least 12 moments, including every beat and the middle of every fast move, then **open `build/still.png` and look at it**. Fix overlaps, empty frames, wrong scale and unreadable subjects. Repeat until a critical stranger would find nothing. For 3D, render stills first with `python engine/blender.py videos/<id> still F ...`.
 5. `node --test tests/*.mjs`. Then, for a 2D video, `node engine/render.mjs videos/<id> --draft` and `node engine/check.mjs videos/<id>`: the same gate as the publishing workflow, with the times of any fault. **Never push a `publish.json` that has not passed it.** The usual failure is a picture that stands still for 0.4 s, often under a label or at the end: keep the camera creeping or the subject moving in every hold, right to the last frame.
-6. Write `publish.json`. The title is under 60 characters, specific and true, and different from every earlier title. The description has 2 or 3 sentences, the sources with links, "Narration: AI voice.", and up to 3 hashtags. Take `publishAt` from `node engine/slots.mjs 2`.
+6. Write `publish.json`. The title is under 60 characters, specific and true, and different from every earlier title. The title is one a child can read. The description is for parents: 2 or 3 sentences on what the child learns, "For ages 5 to 8.", the sources with links, "Narration: AI voice.", and up to 3 hashtags. Take `publishAt` from `node engine/slots.mjs 2`.
 7. Commit and push to `claude/focused-dirac-mh8vn8` (pull with rebase first). The "Publish Shorts" workflow renders the video, checks it with `engine/check.mjs`, uploads it and commits `published.json`.
 
 A 3D camera must never pass through an object or stand still: make `scene.py` stop with an error if it does, let every hold creep, and look at a low-resolution still in the middle of every move. To see a finished render, push `review.json` with its run id and video id; the frames land on the branch `claude/review`.

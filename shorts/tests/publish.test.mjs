@@ -30,9 +30,11 @@ test('finds a video that is already up', async () => {
 });
 
 test('publishes now, or schedules a later time', () => {
-  const p = { title: 'A', description: 'B' };
+  const p = { title: 'A', description: 'B', madeForKids: true };
   assert.equal(details(p).status.privacyStatus, 'public');
-  assert.equal(details(p).status.selfDeclaredMadeForKids, false);
+  assert.equal(details(p).status.selfDeclaredMadeForKids, true);
+  assert.equal(details({ ...p, madeForKids: false }).status.selfDeclaredMadeForKids, false);
+  assert.throws(() => details({ ...p, madeForKids: undefined }), /madeForKids/);
   assert.equal('publishAt' in details({ ...p, publishAt: '2020-01-01T00:00:00Z' }).status, false);
   const later = details({ ...p, publishAt: '2999-01-01T00:00:00Z' }).status;
   assert.deepEqual([later.privacyStatus, later.publishAt], ['private', '2999-01-01T00:00:00.000Z']);
@@ -41,7 +43,7 @@ test('publishes now, or schedules a later time', () => {
 
 test('sends the file to the address YouTube gives back', async () => {
   const calls = answer(new Response('', { headers: { location: 'https://up.test/1' } }), json({ id: 'v2' }));
-  assert.equal((await upload('t', details({ title: 'A', description: 'B' }), Buffer.from('mp4'))).id, 'v2');
+  assert.equal((await upload('t', details({ title: 'A', description: 'B', madeForKids: true }), Buffer.from('mp4'))).id, 'v2');
   assert.equal(calls[1].url, 'https://up.test/1');
   assert.equal(calls[0].init.headers['X-Upload-Content-Length'], '3');
 });
