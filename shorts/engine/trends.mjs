@@ -8,8 +8,16 @@ import path from 'node:path';
 import { signIn } from './publish.mjs';
 
 const API = 'https://www.googleapis.com/youtube/v3', DAY = 864e5;
-const SEARCHES = ['animal facts for kids', 'how big is size comparison for kids', 'space planets for kids', 'dinosaurs for kids facts', 'science for kids animation', 'ocean animals for kids', 'what if for kids animation'];
-const SINCE = 60, CHANNELS = 60, LEAST = 4, LONGEST = 180;
+const SEARCHES = { // by kind of video, so the standouts of each kind can be compared
+  facts: ['animal facts for kids', 'space planets for kids', 'science for kids animation'],
+  whatif: ['what if cartoon for kids'],
+  game: ['guess the animal game for kids', 'find the odd one out kids', 'which one is different quiz kids', 'spot the difference kids shorts'],
+  loop: ['satisfying loop animation kids', 'satisfying marble run animation', 'color ball animation kids'],
+  race: ['marble race animation', 'animal race animation kids'],
+  funny: ['funny cartoon for kids no talking', 'cute character animation short'],
+  music: ['kids dance cartoon short', 'counting song kids short'],
+};
+const SINCE = 60, CHANNELS = 25, LEAST = 4, LONGEST = 180;
 
 export const seconds = (iso = 'PT0S') => { // a planned live stream has no length yet
   const [, h = 0, m = 0, s = 0] = iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/) ?? [, 1e6]; return +h * 3600 + +m * 60 + +s; };
@@ -41,18 +49,19 @@ export async function trends(token, now = new Date()) {
       viewsPerDay: Math.round(+(v.statistics?.viewCount ?? 0) / Math.max(1, (now - new Date(v.snippet.publishedAt)) / DAY)),
     })).filter((v) => v.seconds > 0 && v.seconds <= LONGEST);
   };
-  const ids = new Set();
-  for (const q of SEARCHES) {
+  const ids = new Map(); // video -> the kind it was found under first
+  for (const [kind, q] of Object.entries(SEARCHES).flatMap(([k, list]) => list.map((x) => [k, x]))) {
     const d = await get('search', { part: 'id', type: 'video', order: 'viewCount', videoDuration: 'short', safeSearch: 'strict', relevanceLanguage: 'en', maxResults: '50', publishedAfter: new Date(now - SINCE * DAY).toISOString(), q });
-    for (const v of d.items ?? []) ids.add(v.id.videoId);
+    for (const v of d.items ?? []) if (!ids.has(v.id.videoId)) ids.set(v.id.videoId, kind);
   }
   const english = (v) => (v.title.match(/[\x20-\x7e]/g) ?? []).length / v.title.length > 0.85;
-  const found = (await read([...ids])).filter(english).sort((a, b) => b.viewsPerDay - a.viewsPerDay), others = {};
-  for (const ch of [...new Set(found.map((v) => v.channelId))].slice(0, CHANNELS)) {
+  const found = (await read([...ids.keys()])).filter(english).map((v) => ({ kind: ids.get(v.id), ...v })).sort((a, b) => b.viewsPerDay - a.viewsPerDay), others = {};
+  const perKind = Object.keys(SEARCHES).flatMap((k) => [...new Set(found.filter((v) => v.kind === k).map((v) => v.channelId))].slice(0, CHANNELS));
+  for (const ch of new Set(perKind)) {
     const list = (await get('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId: `UU${ch.slice(2)}` })).items ?? [];
     others[ch] = (await read(list.map((v) => v.contentDetails.videoId))).filter((v) => now - new Date(v.published) > 2 * DAY); // newer ones have not had their views yet
   }
-  const top = outliers(found, others).filter((v) => v.times >= 2).slice(0, 40).map(({ channelId, ...v }) => ({ ...v, url: `https://youtube.com/shorts/${v.id}` }));
+  const top = outliers(found, others).filter((v) => v.times >= 2).filter((v, i, all) => all.slice(0, i).filter((o) => o.kind === v.kind).length < 15).map(({ channelId, ...v }) => ({ ...v, url: `https://youtube.com/shorts/${v.id}` }));
   return { at: now.toISOString(), searched: found.length, channels: Object.keys(others).length, videos: top };
 }
 
