@@ -89,6 +89,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const video = await loadVideo(dir);
   const bad = [...script(video.timing, video.duration, publish?.title), ...plan(video.scene.shots, video.duration)];
   if (video.scene.shots?.length) bad.push(...await pictures(video));
-  if (bad.length) { console.error(`below the bar:\n- ${bad.join('\n- ')}`); process.exit(1); }
+  if (bad.length) {
+    console.error(`below the bar:\n- ${bad.join('\n- ')}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::error::below the bar: ${bad.join('; ')}`); // shown on the run's page
+    process.exit(1);
+  }
   console.log(`${video.meta.id}: ${video.scene.shots.length} shots, above the bar`);
 }

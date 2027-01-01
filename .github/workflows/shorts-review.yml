@@ -33,7 +33,7 @@ jobs:
           [[ "$id" =~ ^[a-z0-9-]+$ && "$run" =~ ^[0-9]+$ ]]
           echo "ID=$id" >> "$GITHUB_ENV"
           mkdir -p out got
-          if gh run download "$run" -n "video-$id" -D got; then mv got/*.mp4 "out/$id.mp4"; else
+          if gh run download "$run" -n "video-$id" -D got; then gh run download "$run" -n "build-$id" -D got/build || true; mv got/*.mp4 "out/$id.mp4"; else
             gh run download "$run" -p "part-$id-*" -D got
             gh run download "$run" -n "build-$id" -D got/build
             find "$PWD/got" -name '*.mp4' | awk -F/ '{n=$NF; sub(".mp4","",n); print n, $0}' | sort -n | sed "s/^[0-9]* \(.*\)/file '\1'/" > got/list.txt

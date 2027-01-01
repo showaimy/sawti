@@ -56,7 +56,7 @@ export async function trends(token, now = new Date()) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const r = await trends(await signIn(process.env));
+  const r = await trends(await signIn(process.env)).catch((e) => { console.log(`::error::${e.message.replace(/\s+/g, ' ')}`); process.exit(1); });
   writeFileSync(process.argv[2], JSON.stringify(r, null, 2) + '\n');
   console.log(`${r.videos.length} standouts among ${r.searched} videos of ${r.channels} channels`);
 }
