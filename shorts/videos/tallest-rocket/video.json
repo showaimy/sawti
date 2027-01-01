@@ -1,0 +1,18 @@
+{
+  "id": "tallest-rocket",
+  "voice": "am_adam",
+  "speed": 1.05,
+  "lead": 0.2,
+  "tail": 0.0,
+  "music": { "mood": "rise", "bpm": 100, "root": 45 },
+  "beats": [
+    { "id": "hook", "say": "Meet the tallest rocket ever built.", "gap": 0.35 },
+    { "id": "star", "say": "Starship. [[124 m|One hundred twenty four meters.]]", "gap": 0.5 },
+    { "id": "lib", "say": "Next to it, the Statue of Liberty. [[93 m.|Ninety three.]]", "gap": 0.4 },
+    { "id": "close", "say": "Not even close.", "gap": 0.5 },
+    { "id": "sat", "say": "Even the Saturn V, the Moon rocket, stands [[111 m.|one hundred eleven.]]", "gap": 0.5 },
+    { "id": "wins", "say": "Starship still wins, by fourteen meters.", "gap": 0.5 },
+    { "id": "short", "say": "Liberty is [[31 m|thirty one meters]] short.", "gap": 0.7 },
+    { "id": "end", "say": "And you? A speck, at the foot of the tallest rocket ever built.", "gap": 0.8 }
+  ]
+}
