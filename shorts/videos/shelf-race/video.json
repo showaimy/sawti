@@ -1,0 +1,56 @@
+{
+  "id": "shelf-race",
+  "kind": "race",
+  "look": "glaze",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lead": 0.2,
+  "tail": 1.2,
+  "music": {
+    "mood": "playful",
+    "bpm": 132,
+    "root": 55
+  },
+  "beats": [
+    {
+      "id": "a",
+      "say": "Who wins the toy race?",
+      "gap": 0.3
+    },
+    {
+      "id": "b",
+      "say": "Duck! Frog! Snail! Beetle!",
+      "gap": 0.3
+    },
+    {
+      "id": "c",
+      "say": "Ready? Go!",
+      "gap": 1.0
+    },
+    {
+      "id": "d",
+      "say": "The frog hops ahead!",
+      "gap": 3.6
+    },
+    {
+      "id": "e",
+      "say": "Uh oh. A big hill!",
+      "gap": 2.4
+    },
+    {
+      "id": "f",
+      "say": "The beetle rolls!",
+      "gap": 2.8
+    },
+    {
+      "id": "g",
+      "say": "The beetle wins!",
+      "gap": 1.3
+    },
+    {
+      "id": "h",
+      "say": "Inch measured it. Just a tiny bit!",
+      "gap": 0.6
+    }
+  ]
+}
