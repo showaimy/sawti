@@ -1,0 +1,8 @@
+{
+  "id": "big-button",
+  "kind": "funny",
+  "look": "glaze",
+  "seconds": 20,
+  "music": { "mood": "playful", "bpm": 126, "root": 53 },
+  "beats": []
+}

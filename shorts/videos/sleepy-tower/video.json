@@ -1,0 +1,8 @@
+{
+  "id": "sleepy-tower",
+  "kind": "loop",
+  "look": "grainy",
+  "seconds": 17.14,
+  "music": { "mood": "playful", "bpm": 112, "root": 48, "gain": 0 },
+  "beats": []
+}
