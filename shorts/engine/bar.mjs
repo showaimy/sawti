@@ -75,9 +75,12 @@ const SW = 36, SH = 64, small = createCanvas(SW, SH);
 function pixels(canvas) {
   const c = small.getContext('2d');
   c.imageSmoothingQuality = 'high';
+  c.clearRect(0, 0, SW, SH);
   c.drawImage(canvas, 0, 0, SW, SH);
   return c.getImageData(0, 0, SW, SH).data.slice();
 }
+/** The share of a picture where the scene painted nothing. */
+export const empty = (px) => { let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] < 200) n++; return n / (px.length / 4); };
 /** 0: the same picture, 1: black against white. */
 export function difference(a, b) {
   let n = 0;
@@ -89,8 +92,11 @@ async function pictures(video, LIMITS) {
   const { scene, duration } = video, k = createCanvas(W, H), c = k.getContext('2d'), fps = video.fps ?? 60, bad = [];
   const look = async (t, captions = false) => {
     const plate = video.blender ? await loadImage(platePath(video, Math.round(t * fps))) : undefined;
+    c.clearRect(0, 0, W, H);
     const boxes = watchText(() => paint(c, captions ? video : { ...video, chunks: [] }, t, fps, plate));
-    return { boxes, px: pixels(k) };
+    const px = pixels(k), bare = empty(px);
+    if (bare > 0.002) bad.push(`nothing is drawn on ${(bare * 100).toFixed(1)}% of the picture at ${t.toFixed(1)} s: the camera looks past the edge of the scene`);
+    return { boxes, px };
   };
   if (LIMITS.loop) {
     const from = (await look(0)).px, join = difference(from, (await look(duration - 1 / fps)).px);
@@ -118,6 +124,7 @@ async function pictures(video, LIMITS) {
   }
   const open = difference((await look(0)).px, (await look(0.7)).px);
   if (open < OPENING) bad.push(`hardly anything moves in the first 0.7 s (${open.toFixed(4)}, at least ${OPENING})`);
+  for (const s of shots) { await look(s.t + 0.05); await look((shots[shots.indexOf(s) + 1]?.t ?? duration) - 0.05); } // where a camera most often leaves the scene
   for (let t = 0.4; t < duration; t += 0.8) bad.push(...labels((await look(t, true)).boxes, t));
   console.log(`picture change between shots: ${change.map((d) => d.toFixed(3)).join(' ')}; opening ${open.toFixed(4)}`);
   return bad;

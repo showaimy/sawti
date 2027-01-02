@@ -19,7 +19,7 @@ export const LOOKS = {
   glaze: { share: 2, paper: '#A78BC4', colours: { egg: '#F5BE2C', caramel: '#B8621F', pink: '#DB3F86', lilac: '#AC90CB', petrol: '#1E5F73', mint: '#74BDA9' },
     print: { warp: 0, rag: 1, tone: 0, grain: 0.022, streak: [6, 6], angle: 0, boil: 12 } },
   cutaway: { share: 2, paper: '#F5E3B5', colours: { earth: '#38211A', cream: '#F7E4B4', straw: '#DDAE45', tulip: '#DE4230', sage: '#9DB3A4', graphite: '#3C4146' },
-    print: { warp: 1.3, rag: 2, tone: 0.04, grain: 0.035, hole: 3.3, streak: [26, 3], angle: 82, boil: 5 } },
+    print: { warp: 1.3, rag: 2, tone: 0.032, grain: 0.035, hole: 3.9, streak: [26, 3], angle: 82, boil: 5 } },
   pastel: { share: 1, paper: '#0B0D12', colours: { paper: '#0B0D12', orange: '#E8822E', brick: '#C2462C', navy: '#1C4A78', ice: '#A9BCD8', pink: '#EE5C8B' },
     print: { warp: 1.7, rag: 1, tone: 0.06, grain: 0.05, hole: 1.5, streak: [30, 2], angle: -14, boil: 5 } },
   linocut: { share: 1, paper: '#F4E2B8', colours: { ink: '#15161B', slate: '#3F5E72', zinc: '#7D8C90', ash: '#565A60', cream: '#F4E2B8', amber: '#E9A93A' },
@@ -80,7 +80,7 @@ export function finish(c, look, t, x0 = 0, x1 = W) {
       const m = 1 + s * p.tone + (grain[n] * 0.5 + fine[n] * 0.5) * p.grain;
       let R = (q & 255) * m, G = ((q >> 8) & 255) * m, B = ((q >> 16) & 255) * m;
       if (s > hole) { const k = Math.min(0.85, (s - hole) * 2.2); R += (pr - R) * k; G += (pg - G) * k; B += (pb - B) * k; }
-      to[o] = 0xff000000 | ((B > 255 ? 255 : B) << 16) | ((G > 255 ? 255 : G) << 8) | (R > 255 ? 255 : R);
+      to[o] = (q & 0xff000000) | ((B > 255 ? 255 : B) << 16) | ((G > 255 ? 255 : G) << 8) | (R > 255 ? 255 : R);
     }
   }
   c.putImageData(img, x0, 0);

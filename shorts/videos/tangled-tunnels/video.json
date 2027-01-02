@@ -1,0 +1,19 @@
+{
+  "id": "tangled-tunnels",
+  "kind": "game",
+  "look": "cutaway",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "lead": 0.2,
+  "tail": 0.7,
+  "music": { "mood": "playful", "bpm": 116, "root": 55 },
+  "beats": [
+    { "id": "a", "say": "Which tunnel goes to the honey?", "gap": 2.7 },
+    { "id": "aYes", "say": "Tunnel two! Wheee!", "gap": 1.1 },
+    { "id": "b", "say": "Now find the hot cocoa!", "gap": 3.1 },
+    { "id": "bYes", "say": "Tunnel three!", "gap": 1.5 },
+    { "id": "c", "say": "Last one! Who can find the treasure?", "gap": 3.4 },
+    { "id": "cYes", "say": "Tunnel one!", "gap": 1.35 },
+    { "id": "end", "say": "You found it!", "gap": 0.6 }
+  ]
+}

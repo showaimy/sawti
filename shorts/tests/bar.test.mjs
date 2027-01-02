@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { difference, dress, inColours, labels, plan, script } from '../engine/bar.mjs';
+import { difference, dress, empty, inColours, labels, plan, script } from '../engine/bar.mjs';
 import { createCanvas, text, watchText, W, H } from '../engine/lib/core.mjs';
 import { due, KINDS } from '../engine/kinds.mjs';
 import { drawInch } from '../engine/lib/inch.mjs';
@@ -90,6 +90,8 @@ test('every look prints its paper, draws Inch its own way and knows its colours'
     return small(400, 950, 280, 280);
   });
   faces.forEach((f, i) => faces.slice(i + 1).forEach((g, j) => assert.ok(difference(f, g) > 0.01, `${names[i]} and ${names[i + 1 + j]} look the same`)));
+  c.clearRect(0, 0, W, 100); finish(c, 'pastel', 1);
+  assert.ok(empty(small(0, 0, W, 90)) > 0.99 && empty(small(0, 200, W, 90)) === 0); // a hole in the picture stays a hole, so the gate sees it
   c.fillStyle = '#00FF40'; c.fillRect(0, 0, W, H);
   for (const look of names) assert.ok(inColours(small(0, 0, 50, 50), look) < 0.1);
 });
