@@ -1,0 +1,8 @@
+{
+  "id": "juggle-lamb",
+  "kind": "loop",
+  "look": "glaze",
+  "seconds": 12,
+  "music": { "mood": "playful", "bpm": 160, "root": 48, "gain": 0 },
+  "beats": []
+}
