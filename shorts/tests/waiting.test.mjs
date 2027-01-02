@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { A_DAY, fit, room } from '../engine/waiting.mjs';
+import { A_DAY, again, fit, room } from '../engine/waiting.mjs';
 
 const now = new Date('2027-01-02T13:00:00Z'), ago = (h) => new Date(now - h * 3600e3).toISOString();
 
@@ -22,4 +22,10 @@ test('gives the oldest the first time that suits its look', () => {
 test('also keeps away from the look of a video that comes after', () => {
   const others = [{ id: 'x', look: 'linocut', at: '2027-01-03T12:00:00Z' }];
   assert.deepEqual(fit([{ id: 'a', look: 'linocut' }], others, ['2027-01-03T02:00:00Z'], 1), []);
+});
+
+test('a second try always changes publish.json, even at the same time', () => {
+  const at = '2027-01-02T23:00:00.000Z', first = '{\n  "title": "A",\n  "publishAt": "' + at + '"\n}\n', second = again(first, at);
+  assert.deepEqual(JSON.parse(second), { title: 'A', tries: 2, publishAt: at });
+  assert.deepEqual(JSON.parse(again(second, at)), { title: 'A', tries: 3, publishAt: at });
 });

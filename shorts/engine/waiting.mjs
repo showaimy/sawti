@@ -26,6 +26,12 @@ export function fit(waiting, others, slots, count) {
   return out;
 }
 
+/** publish.json with a new time. It also counts the tries, because only a changed file starts an upload and the time may be the same. */
+export function again(text, at) {
+  const tries = +(/"tries":\s*(\d+)/.exec(text)?.[1] ?? 1) + 1;
+  return text.replace(/\s*"tries":\s*\d+,/, '').replace(/(\s*)"publishAt":\s*"[^"]*"/, `$1"tries": ${tries},$1"publishAt": "${at}"`);
+}
+
 /** Every video with a publish.json: { id, file, look, at, state: 'up' | 'busy' | 'waiting' | 'new', uploaded }. */
 export function all(now = new Date()) {
   const dir = path.resolve(import.meta.dirname, '../videos'), read = (f) => JSON.parse(readFileSync(f, 'utf8'));
@@ -50,7 +56,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   if (process.argv.includes('--retry')) {
     const others = videos.filter((v) => v.state !== 'waiting');
     for (const v of fit(waiting, others, free(others.map((o) => o.at).filter(Boolean), now, waiting.length + 12), space)) {
-      writeFileSync(v.file, readFileSync(v.file, 'utf8').replace(/("publishAt":\s*")[^"]*/, `$1${v.at}`));
+      writeFileSync(v.file, again(readFileSync(v.file, 'utf8'), v.at));
       console.log(`${v.id}: ${v.at}`);
     }
   }
