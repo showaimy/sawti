@@ -178,7 +178,7 @@ export default async function ({ timing }) {
     { t: cut(2), size: 'medium', cam: [[1, 540, 900], [1.34, 540, 1100]], draw: reveal },
     { t: cut(3), size: 'close', into: 'push', cam: [[1, 540, 900], [1.06, 540, 920]], draw: duet },
     { t: at(4, 0) - early, size: 'medium', cam: [[1.16, 470, 1000], [1.06, 560, 930]], draw: herethere },
-    { t: at(5, 0) - early, size: 'wide', cam: [[1.16, 540, 960], [1, 540, 880]], draw: everywhere },
+    { t: at(5, 0) - early, size: 'wide', cam: [[1.16, 540, 960], [1, 540, 900]], draw: everywhere },
     { t: cut(6), size: 'medium', cam: [[1.22, 470, 960], [1.1, 560, 900]], draw: home },
     { t: cut(7), size: 'close', cam: [[1, 540, 900], [1.05, 540, 890]], draw: chicks(7) },
   ]);
