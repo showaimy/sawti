@@ -1,0 +1,8 @@
+{
+  "id": "hiccup-egg",
+  "kind": "funny",
+  "look": "grainy",
+  "seconds": 21,
+  "music": { "mood": "playful", "bpm": 120, "root": 50 },
+  "beats": []
+}
