@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { W, H, chunkCaptions, drawCaptions, drawGrain, drawVignette, createCanvas } from './lib/core.mjs';
+import { wear } from './lib/inch.mjs';
+import { LOOKS, finish } from './lib/looks.mjs';
 
 export async function loadVideo(dir) {
   const folder = path.resolve(dir), read = (f) => JSON.parse(readFileSync(path.join(folder, f), 'utf8'));
@@ -15,6 +17,7 @@ export async function loadVideo(dir) {
   const blender = meta.renderer === 'blender';
   if (blender && !existsSync(path.join(folder, 'build/screen.json'))) throw new Error('no screen.json yet: run engine/blender.py <dir> prepare');
   const screen = blender ? read('build/screen.json') : undefined;
+  wear(meta.look); // "look" in video.json: see engine/lib/looks.mjs
   const scene = await (await import(pathToFileURL(path.join(folder, 'scene.mjs')))).default({ timing, beat, meta, screen });
   return { folder, meta, timing, scene, blender, fps: blender ? screen.fps : undefined, duration: scene.duration ?? timing.duration, chunks: chunkCaptions(timing) };
 }
@@ -30,7 +33,7 @@ export function platePath(video, i, still = false) {
 
 let acc;
 export function paint(c, video, t, fps = 60, plate) {
-  const { scene, chunks } = video, frame = Math.round(t * fps);
+  const { scene, chunks } = video, frame = Math.round(t * fps), printed = LOOKS[video.meta.look]?.print;
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
   if (plate) c.drawImage(plate, 0, 0, W, H); // Blender already did the motion blur
   // Fast camera moves get real motion blur: several moments inside one frame, averaged.
@@ -44,9 +47,10 @@ export function paint(c, video, t, fps = 60, plate) {
     }
     c.globalAlpha = 1;
   }
-  drawVignette(c, scene.vignette ?? 0.45);
+  if (printed && scene.draw) finish(c, video.meta.look, t);
+  drawVignette(c, scene.vignette ?? (printed ? 0 : 0.45));
   scene.overlay?.(c, t);
   if (scene.captions !== false) drawCaptions(c, t, chunks, scene.captions);
-  drawGrain(c, frame, scene.grain);
+  drawGrain(c, frame, scene.grain ?? (printed ? 0.012 : undefined));
   c.restore();
 }

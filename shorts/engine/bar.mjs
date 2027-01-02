@@ -5,10 +5,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createCanvas, loadImage, watchText, W, H } from './lib/core.mjs';
 import { loadVideo, paint, platePath } from './frame.mjs';
-import { KINDS } from './kinds.mjs';
+import { earlier, KINDS } from './kinds.mjs';
+import { LOOKS } from './lib/looks.mjs';
 
 const SIZES = ['wide', 'medium', 'close'];
-const FIRST_LINE = 9, TITLE = 50, OPENING = 0.02; // for every kind; the rest is in kinds.mjs
+const FIRST_LINE = 9, TITLE = 50, OPENING = 0.02, NEAR = 20, COLOURS = 0.7; // for every kind; the rest is in kinds.mjs
 
 export function script(timing, seconds, title, LIMITS = KINDS.wonder) {
   const bad = [], count = (b) => b.words.length, first = timing.beats[0], words = timing.beats.reduce((n, b) => n + count(b), 0);
@@ -52,6 +53,24 @@ export function labels(boxes, t) {
   return [...bad];
 }
 
+/** before: the looks of the videos around this one, nearest first. */
+export function dress(look, before) {
+  if (!LOOKS[look] && look !== 'all') return [`\"look\" in video.json must be one of ${Object.keys(LOOKS).join(', ')}`]; // 'all': a walk through several, which prints each page itself
+  return before.slice(0, 2).includes(look) ? [`one of the two videos before it also has the look ${look}: ask engine/kinds.mjs which is due`] : [];
+}
+function lab([r, g, b]) {
+  const [R, G, B] = [r, g, b].map((v) => ((v /= 255) > 0.04045 ? ((v + 0.055) / 1.055) ** 2.4 : v / 12.92)), f = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+  const x = f((0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.9505), y = f(0.2126 * R + 0.7152 * G + 0.0722 * B), z = f((0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.089);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+/** How much of a picture (RGBA) is in the colours of a look, lighter and darker ones included. */
+export function inColours(px, look) {
+  const own = Object.values(LOOKS[look].colours).concat('#F8C33A').map((h) => lab([1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))));
+  let n = 0;
+  for (let i = 0; i < px.length; i += 4) { const p = lab([px[i], px[i + 1], px[i + 2]]); if (own.some((o) => Math.hypot((p[0] - o[0]) * 0.4, p[1] - o[1], p[2] - o[2]) < NEAR)) n++; }
+  return n / (px.length / 4);
+}
+
 const SW = 36, SH = 64, small = createCanvas(SW, SH);
 function pixels(canvas) {
   const c = small.getContext('2d');
@@ -90,6 +109,13 @@ async function pictures(video, LIMITS) {
   for (const t of mids) views.push((await look(t)).px);
   const change = views.slice(1).map((v, i) => difference(views[i], v));
   change.forEach((d, i) => { if (d < LIMITS.newPicture) bad.push(`shots ${i + 1} and ${i + 2} look alike (${d.toFixed(3)}, at least ${LIMITS.newPicture}): change the place, the distance or the angle`); });
+  const style = video.meta.look;
+  if (LOOKS[style]?.colours) {
+    const at = mids.length ? mids : [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => k * duration), own = [];
+    for (const t of at) own.push(inColours((await look(t)).px, style));
+    own.forEach((s, i) => { if (s < COLOURS) bad.push(`only ${Math.round(s * 100)}% of the picture at ${at[i].toFixed(1)} s is in the colours of ${style}, at least ${COLOURS * 100}%`); });
+    console.log(`colours of ${style}: ${own.map((s) => Math.round(s * 100) + '%').join(' ')}`);
+  }
   const open = difference((await look(0)).px, (await look(0.7)).px);
   if (open < OPENING) bad.push(`hardly anything moves in the first 0.7 s (${open.toFixed(4)}, at least ${OPENING})`);
   for (let t = 0.4; t < duration; t += 0.8) bad.push(...labels((await look(t, true)).boxes, t));
@@ -104,7 +130,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const video = await loadVideo(dir);
   const kind = video.meta.kind, limits = KINDS[kind ?? 'wonder'];
   if (!limits) throw new Error(`"kind" in video.json must be one of ${Object.keys(KINDS).join(', ')}`);
-  const bad = [...script(video.timing, video.duration, publish?.title, limits), ...plan(video.scene.shots, video.duration, limits)];
+  const others = earlier().filter((v) => v.id !== video.meta.id && (!publish || new Date(v.at) < new Date(publish.publishAt))).map((v) => v.look);
+  const bad = [...dress(video.meta.look, others), ...script(video.timing, video.duration, publish?.title, limits), ...plan(video.scene.shots, video.duration, limits)];
   if (!limits.shots || video.scene.shots?.length) bad.push(...await pictures(video, limits));
   if (bad.length) {
     console.error(`below the bar:\n- ${bad.join('\n- ')}`);

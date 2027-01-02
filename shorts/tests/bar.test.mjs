@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { difference, labels, plan, script } from '../engine/bar.mjs';
+import { difference, dress, inColours, labels, plan, script } from '../engine/bar.mjs';
 import { createCanvas, text, watchText, W, H } from '../engine/lib/core.mjs';
 import { due, KINDS } from '../engine/kinds.mjs';
+import { drawInch } from '../engine/lib/inch.mjs';
+import { LOOKS, finish } from '../engine/lib/looks.mjs';
 import { film } from '../engine/lib/shots.mjs';
 import { median, outliers, seconds } from '../engine/trends.mjs';
 
@@ -64,4 +66,30 @@ test('spreads the kinds over the day and never makes the same one twice running'
   assert.ok(n('game') >= 3 && n('wonder') + n('whatif') <= 2);
   assert.ok(made.every((k, i) => k !== made[i + 1]));
   assert.deepEqual(plan(undefined, 24, KINDS.loop), []);
+});
+
+test('deals out every look, never the one before', () => {
+  const made = due(['ink', 'ink', 'ink'], 10, LOOKS);
+  for (const k of Object.keys(LOOKS)) if (k !== 'ink') assert.ok(made.includes(k), `${k} is missing`);
+  assert.ok(made.every((k, i) => k !== made[i + 1]));
+  assert.equal(dress('watercolour', []).length, 1);
+  assert.equal(dress('pastel', ['ink', 'pastel']).length, 1);
+  assert.deepEqual(dress('pastel', ['ink', 'glaze', 'pastel']), []);
+});
+
+test('every look prints its paper, draws Inch its own way and knows its colours', () => {
+  const c = createCanvas(W, H).getContext('2d'), names = Object.keys(LOOKS).filter((l) => LOOKS[l].print), small = (x, y, w, h) => c.getImageData(x, y, w, h).data;
+  const faces = names.map((look) => {
+    const [a, b] = Object.values(LOOKS[look].colours);
+    c.fillStyle = a; c.fillRect(0, 0, W, 960); c.fillStyle = b; c.fillRect(0, 960, W, 960);
+    const plain = small(100, 300, 60, 60); finish(c, look, 1, 0, 540); // the left half only
+    assert.ok(difference(plain, small(100, 300, 60, 60)) > 0.0005, `${look} leaves no mark`);
+    assert.equal(difference(plain, small(700, 300, 60, 60)), 0);
+    assert.ok(inColours(small(0, 900, 400, 120), look) > 0.9, `${look} leaves its own colours`);
+    drawInch(c, { skin: look, x: 540, y: 1300, size: 400 });
+    return small(400, 950, 280, 280);
+  });
+  faces.forEach((f, i) => faces.slice(i + 1).forEach((g, j) => assert.ok(difference(f, g) > 0.01, `${names[i]} and ${names[i + 1 + j]} look the same`)));
+  c.fillStyle = '#00FF40'; c.fillRect(0, 0, W, H);
+  for (const look of names) assert.ok(inColours(small(0, 0, 50, 50), look) < 0.1);
 });

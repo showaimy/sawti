@@ -1,0 +1,8 @@
+{
+  "id": "six-worlds",
+  "kind": "loop",
+  "look": "all",
+  "seconds": 19.2,
+  "music": { "mood": "playful", "bpm": 150, "root": 48, "gain": 0 },
+  "beats": []
+}

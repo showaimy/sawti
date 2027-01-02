@@ -71,7 +71,7 @@ export function shake(t, t0, amp = 14, len = 0.45) {
 }
 
 // ---------- colour ----------
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const hex = (h) => (h[0] === '#' ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : h.match(/[\d.]+/g).slice(0, 3).map(Number)); // also takes what mix() gives back
 export function mix(a, b, t, alpha = 1) {
   const p = Array.isArray(a) ? a : hex(a), q = Array.isArray(b) ? b : hex(b);
   // Mix in linear light, so mid-tones do not go muddy.
