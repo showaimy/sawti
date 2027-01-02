@@ -7,8 +7,10 @@ In a beat's "say", [[shown|spoken]] shows one thing in the captions and says ano
 e.g. "This is [[$1 MILLION|one million dollars]]."
 """
 import json
+import os
 import re
 import sys
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -160,4 +162,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (Exception, SystemExit) as e:  # say it on the run's page
+        if os.environ.get("GITHUB_ACTIONS") and not (isinstance(e, SystemExit) and not e.code):
+            at = traceback.extract_tb(e.__traceback__)[-1]
+            print(f"::error::{type(e).__name__}: {e} ({Path(at.filename).name}:{at.lineno})".replace("\n", " "))
+        raise
