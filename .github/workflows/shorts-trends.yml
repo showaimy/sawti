@@ -28,6 +28,13 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: How small children's channels start
+        continue-on-error: true # extra: the standouts are still worth keeping
+        run: node shorts/engine/starts.mjs sheet/trends.json sheet/starts.json
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       - name: Put them on claude/trends
         run: |
           cd sheet && git init -q && git checkout -qb claude/trends
