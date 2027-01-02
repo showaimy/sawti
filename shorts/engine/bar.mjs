@@ -137,7 +137,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const video = await loadVideo(dir);
   const kind = video.meta.kind, limits = KINDS[kind ?? 'wonder'];
   if (!limits) throw new Error(`"kind" in video.json must be one of ${Object.keys(KINDS).join(', ')}`);
-  const others = earlier().filter((v) => v.id !== video.meta.id && (!publish || new Date(v.at) < new Date(publish.publishAt))).map((v) => v.look);
+  const others = earlier().filter((v) => v.id !== video.meta.id && (v.up || !process.env.GITHUB_ACTIONS) && (!publish || new Date(v.at) < new Date(publish.publishAt))).map((v) => v.look);
   const bad = [...dress(video.meta.look, others), ...script(video.timing, video.duration, publish?.title, limits), ...plan(video.scene.shots, video.duration, limits)];
   if (!limits.shots || video.scene.shots?.length) bad.push(...await pictures(video, limits));
   if (bad.length) {

@@ -10,7 +10,10 @@ const EDUCATION = '27';
 
 async function call(url, init, what) {
   const r = await fetch(url, init), body = await r.text();
-  if (!r.ok) throw new Error(`${what} failed (${r.status}): ${body.slice(0, 400)}`);
+  if (!r.ok) {
+    if (/uploadLimitExceeded|exceeded the number of videos/.test(body) && process.env.GITHUB_ACTIONS) console.log('::error::YouTube takes no more uploads today: the video is fine and waits, see engine/waiting.mjs'); // shown on the run's page
+    throw new Error(`${what} failed (${r.status}): ${body.slice(0, 400)}`);
+  }
   return { headers: r.headers, data: body ? JSON.parse(body) : {} };
 }
 

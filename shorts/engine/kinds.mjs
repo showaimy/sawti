@@ -28,14 +28,16 @@ export function due(made, count, table = KINDS) {
   return out.reverse();
 }
 
-/** The children's videos made so far, newest first: { id, kind, look, at }. */
+/** The children's videos made so far, newest first: { id, kind, look, at, up }, up once YouTube has it. */
 export function earlier() {
   const dir = path.resolve(import.meta.dirname, '../videos'), read = (d, f) => JSON.parse(readFileSync(path.join(dir, d, f), 'utf8'));
   return readdirSync(dir).filter((d) => existsSync(path.join(dir, d, 'publish.json'))).map((d) => ({ p: read(d, 'publish.json'), v: read(d, 'video.json') }))
-    .filter((x) => x.p.madeForKids).sort((a, b) => new Date(b.p.publishAt) - new Date(a.p.publishAt)).map((x) => ({ id: x.v.id, kind: x.v.kind ?? 'wonder', look: x.v.look ?? 'ink', at: x.p.publishAt }));
+    .filter((x) => x.p.madeForKids).sort((a, b) => new Date(b.p.publishAt) - new Date(a.p.publishAt)).map((x) => ({ id: x.v.id, kind: x.v.kind ?? 'wonder', look: x.v.look ?? 'ink', at: x.p.publishAt, up: existsSync(path.join(dir, x.v.id, 'published.json')) }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const made = earlier(), n = +(process.argv[2] ?? 2), looks = due(made.map((x) => x.look), n, LOOKS);
-  console.log(due(made.map((x) => x.kind), n).map((k, i) => `${k}, look: ${looks[i]}`).join('\n'));
+  const { queue } = await import('./waiting.mjs'), { waiting, space } = queue();
+  const made = earlier(), n = Math.min(+(process.argv[2] ?? 2), Math.max(0, space - waiting.length)), looks = due(made.map((x) => x.look), n, LOOKS);
+  if (waiting.length) console.log(`first: YouTube refused ${waiting.length} finished videos (${waiting.map((v) => v.id).join(', ')}): ${space ? 'node engine/waiting.mjs --retry, commit, push' : 'there is no room for them yet'}`);
+  console.log(due(made.map((x) => x.kind), n).map((k, i) => `${k}, look: ${looks[i]}`).join('\n') || `make no new video now: YouTube takes about ${space} more uploads today`);
 }
