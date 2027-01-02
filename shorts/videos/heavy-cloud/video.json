@@ -1,0 +1,20 @@
+{
+  "id": "heavy-cloud",
+  "kind": "whatif",
+  "look": "cubist",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lead": 0.15,
+  "tail": 1.0,
+  "music": { "mood": "playful", "bpm": 116, "root": 57 },
+  "beats": [
+    { "id": "a", "say": "Clouds weigh nothing!", "gap": 0.4 },
+    { "id": "b", "say": "I can lift one with a finger!", "gap": 3.8 },
+    { "id": "c", "say": "Oops! No!", "gap": 0.5 },
+    { "id": "d", "say": "A fluffy cloud weighs as much as a hundred elephants!", "gap": 1.2 },
+    { "id": "e", "say": "So why does it not fall?", "gap": 0.7 },
+    { "id": "f", "say": "Its drops are tiny, and far apart.", "gap": 0.6 },
+    { "id": "g", "say": "The air holds them up!", "gap": 0.8 },
+    { "id": "h", "say": "Heavy clouds can float!", "gap": 0.6 }
+  ]
+}
