@@ -1,0 +1,18 @@
+{
+  "id": "odd-toy",
+  "kind": "game",
+  "look": "pastel",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lead": 0.15,
+  "tail": 1.0,
+  "music": { "mood": "playful", "bpm": 124, "root": 52 },
+  "beats": [
+    { "id": "a", "say": "Which toy is different?", "gap": 3.0 },
+    { "id": "aYes", "say": "The pink one!", "gap": 1.3 },
+    { "id": "b", "say": "Now look closely!", "gap": 3.2 },
+    { "id": "bYes", "say": "The fuzzy one!", "gap": 1.3 },
+    { "id": "c", "say": "Last one. Who is hiding?", "gap": 3.4 },
+    { "id": "cYes", "say": "Inch! Did you spot me?", "gap": 0.8 }
+  ]
+}
