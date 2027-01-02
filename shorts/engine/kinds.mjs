@@ -8,14 +8,16 @@ import { LOOKS } from './lib/looks.mjs';
 // share: how many of every ten videos. The rest are the limits engine/bar.mjs holds that kind to.
 //   sizes: two shots in a row must differ in distance; loop: how different the last picture may be from the first.
 const story = { shots: 5, longest: 5.5, shortest: 1, sizes: true, newPicture: 0.13, voiceBy: 0.6, words: [30, 75], seconds: [14, 40] };
-export const KINDS = {
-  game: { ...story, share: 3, shots: 4, longest: 7.5, sizes: false, newPicture: 0.1, words: [8, 50], seconds: [12, 35] },
-  loop: { ...story, share: 2, shots: 0, voiceBy: 3, words: [0, 20], seconds: [10.5, 40], loop: 0.03 },
-  funny: { ...story, share: 2, voiceBy: 4, words: [0, 25], seconds: [10.5, 30] },
-  race: { ...story, share: 1, shots: 4, longest: 9, sizes: false, newPicture: 0.08, voiceBy: 1.5, words: [0, 50], seconds: [15, 40] },
+export const KINDS = { // shares since 2 January 2027, from engine/starts.mjs: on small channels songs are shown to children, games and facts hardly
+  song: { ...story, share: 6, shots: 5, longest: 8, sizes: false, newPicture: 0.1, voiceBy: 1.3, words: [10, 90], seconds: [14, 45] },
+  game: { ...story, share: 0.5, shots: 4, longest: 7.5, sizes: false, newPicture: 0.1, words: [8, 50], seconds: [12, 35] },
+  loop: { ...story, share: 1, shots: 0, voiceBy: 3, words: [0, 20], seconds: [10.5, 40], loop: 0.03 },
+  funny: { ...story, share: 1, voiceBy: 4, words: [0, 25], seconds: [10.5, 30] },
+  race: { ...story, share: 0.25, shots: 4, longest: 9, sizes: false, newPicture: 0.08, voiceBy: 1.5, words: [0, 50], seconds: [15, 40] },
   whatif: { ...story, share: 1 },
-  wonder: { ...story, share: 1 },
+  wonder: { ...story, share: 0.25 },
 };
+const SINCE = new Date('2027-01-02T23:30:00Z'); // the shares count the videos that go public from here on
 
 /** made: the kinds (or looks) of the earlier videos, newest first. */
 export function due(made, count, table = KINDS) {
@@ -39,5 +41,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const { queue } = await import('./waiting.mjs'), { waiting, space } = queue();
   const made = earlier(), n = Math.min(+(process.argv[2] ?? 2), Math.max(0, space - waiting.length)), looks = due(made.map((x) => x.look), n, LOOKS);
   if (waiting.length) console.log(`first: YouTube refused ${waiting.length} finished videos (${waiting.map((v) => v.id).join(', ')}): ${space ? 'node engine/waiting.mjs --retry, commit, push' : 'there is no room for them yet'}`);
-  console.log(due(made.map((x) => x.kind), n).map((k, i) => `${k}, look: ${looks[i]}`).join('\n') || `make no new video now: YouTube takes about ${space} more uploads today`);
+  console.log(due(made.filter((x) => new Date(x.at) > SINCE).map((x) => x.kind), n).map((k, i) => `${k}, look: ${looks[i]}`).join('\n') || `make no new video now: YouTube takes about ${space} more uploads today`);
 }

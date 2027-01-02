@@ -6,6 +6,7 @@ import { due, KINDS } from '../engine/kinds.mjs';
 import { drawInch } from '../engine/lib/inch.mjs';
 import { LOOKS, finish } from '../engine/lib/looks.mjs';
 import { film } from '../engine/lib/shots.mjs';
+import { score } from '../engine/lib/song.mjs';
 import { median, outliers, seconds } from '../engine/trends.mjs';
 
 const good = [0, 3, 6, 9, 12].map((t, i) => ({ t, size: ['close', 'wide', 'medium'][i % 3] }));
@@ -59,12 +60,12 @@ test('ranks videos by how far they beat their own channel', () => {
   assert.deepEqual(r.map((v) => [v.id, v.times]), [['b', 10], ['a', 3]]);
 });
 
-test('spreads the kinds over the day and never makes the same one twice running', () => {
-  const made = due([], 10), n = (k) => made.filter((x) => x === k).length;
-  assert.equal(made.length, 10);
-  for (const k of Object.keys(KINDS)) assert.ok(n(k) >= 1, `${k} is missing`);
-  assert.ok(n('game') >= 3 && n('wonder') + n('whatif') <= 2);
-  assert.ok(made.every((k, i) => k !== made[i + 1]));
+test('deals out mostly songs, and still every kind', () => {
+  const made = due([], 20), n = (k) => made.filter((x) => x === k).length;
+  assert.equal(made.length, 20);
+  assert.ok(n('song') >= 10 && n('song') <= 13, `${n('song')} songs`);
+  for (const k of ['whatif', 'funny', 'loop', 'game']) assert.ok(n(k) >= 1, `${k} is missing`);
+  assert.ok(made.every((k, i) => k === 'song' || k !== made[i + 1]));
   assert.deepEqual(plan(undefined, 24, KINDS.loop), []);
 });
 
@@ -94,4 +95,11 @@ test('every look prints its paper, draws Inch its own way and knows its colours'
   assert.ok(empty(small(0, 0, W, 90)) > 0.99 && empty(small(0, 200, W, 90)) === 0); // a hole in the picture stays a hole, so the gate sees it
   c.fillStyle = '#00FF40'; c.fillRect(0, 0, W, H);
   for (const look of names) assert.ok(inColours(small(0, 0, 50, 50), look) < 0.1);
+});
+
+test('knows where the music is', () => {
+  const S = score({ song: { start: 1, beat: 0.5, notes: [{ t: 1, d: 0.5, midi: 60, line: 0, word: 0 }, { t: 1.5, d: 1, midi: 67, line: 1, word: 0 }] } });
+  assert.equal(S.note(0.5).i, -1); assert.equal(S.open(0.5), 0);
+  assert.equal(S.note(1.6).midi, 67); assert.ok(S.open(1.7) > 0.7 && S.open(2.5) < 0.01);
+  assert.equal(S.beat(2), 2); assert.deepEqual([S.line(1).t, S.line(1).end], [1.5, 2.5]);
 });

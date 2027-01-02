@@ -327,7 +327,8 @@ def main():
         fx = fx[:n]
 
     fit = lambda x: np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]  # int() vs round() can differ by a sample
-    bed, fx = fit(music(total, cues["music"])), fit(fx)
+    sung = "song" in json.loads((build / "timing.json").read_text(encoding="utf-8"))  # then engine/sing.py made the band
+    bed, fx = fit(sf.read(build / "band.wav")[0] if sung else music(total, cues["music"])), fit(fx)
     # the bed steps back while someone is speaking
     e = np.abs(voice)
     step = 480
@@ -343,7 +344,8 @@ def main():
             if 0 <= s < e <= n:
                 hush[s:e] = np.minimum(hush[s:e], np.cos(np.linspace(0, np.pi / 2, e - s)) ** 2 * 0.85 + 0.15)
     # the bed drops about 12 dB under the voice and comes back in the gaps
-    mix = st(voice) * 0.92 / 1.414 * 1.25 + bed * gain * ((0.62 - 0.46 * duck) * hush)[:, None] + fx * (0.8 - 0.3 * duck)[:, None]
+    under = 0.62 - 0.08 * duck if sung else (0.62 - 0.46 * duck) * hush  # a band plays on under its singer
+    mix = st(voice) * 0.92 / 1.414 * 1.25 + bed * gain * under[:, None] + fx * (0.8 - 0.3 * duck)[:, None]
     fade = np.ones(n)
     if loop:
         cut = int(0.002 * SR)

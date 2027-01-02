@@ -7,6 +7,7 @@
 //   arms   : 'down' | 'up' | 'point' | 'wave' | 'hips' | 'hug', or [leftAngle, rightAngle] in radians (0 = hanging down).
 //   tape   : length in pixels of the tape tongue-tail pulled out to the right (0 = a small curled tail).
 //   tapeDir: radians for the tape direction (0 = right, negative = up). t: seconds, for tiny idle motion.
+//   sing   : 0 shut .. 1 wide open: the mouth of a singer (engine/lib/song.mjs); 0 leaves the mouth of his mood.
 //   skin   : the look he is drawn in (engine/lib/looks.mjs). Left out, it is the "look" of the video.
 import { Path2D } from '@napi-rs/canvas';
 import { noteBox } from './core.mjs';
@@ -63,7 +64,7 @@ function limb(c, k, x0, y0, ang, len, w) {
 
 export function drawInch(c, o = {}) {
   const { x = 540, y = 1000, size = 300, look = [0, 0], mood = 'happy', blink = 0, squash = 1, lean = 0,
-    arms = 'down', tape = 0, tapeDir = 0, t = 0, shadow = true, skin = worn } = o;
+    arms = 'down', tape = 0, tapeDir = 0, t = 0, shadow = true, sing = 0, skin = worn } = o;
   const k = SKINS[skin] ?? SKINS.ink, s = size, R = s * 0.42, footH = s * 0.16;
   const idle = Math.sin(t * 2.4) * 0.012; // breathes
   const sy = squash * (1 + idle), sx = 1 / Math.sqrt(squash) * (1 - idle * 0.5);
@@ -116,7 +117,7 @@ export function drawInch(c, o = {}) {
   c.lineWidth = s * 0.02; c.strokeStyle = k.ink; c.lineCap = 'round'; outline(c, k, body);
   // a shine
   if (k.line) { c.save(); c.globalAlpha = 0.5; c.fillStyle = '#FFFBE0'; c.beginPath(); c.ellipse(-R * 0.5, -R * 0.58, R * 0.16, R * 0.09, -0.6, 0, 7); c.fill(); c.restore(); }
-  face(c, k, s, R, { look, mood, blink });
+  face(c, k, s, R, { look, mood, blink, sing });
   noteBox(c, -R * 0.6, -R * 0.5, R * 0.6, R * 0.6, { kind: 'face' });
   c.restore();
   if (armsFront) drawArms();
@@ -176,7 +177,7 @@ function eye(c, k, s, er, sgn, { look: [lx, ly], mood, open }) {
   if (mood === 'sleepy') { c.save(); white(); c.clip(); c.fillStyle = k.main; c.fillRect(-er * 1.2, -er * 1.4, er * 2.4, er * 1.05); c.beginPath(); c.moveTo(-er, -er * 0.35); c.lineTo(er, -er * 0.35); c.lineWidth = s * 0.016; c.strokeStyle = k.ink; c.stroke(); c.restore(); }
 }
 
-function face(c, k, s, R, { look, mood, blink }) {
+function face(c, k, s, R, { look, mood, blink, sing }) {
   const ey = -R * 0.06, ex = R * 0.34, er = R * 0.22; // eye height, spread, radius
   const open = (mood === 'sleepy' ? 0.35 : mood === 'amazed' ? 1.18 : mood === 'scared' ? 1.1 : 1) * (1 - blink * 0.94);
   for (const sgn of [-1, 1]) {
@@ -200,7 +201,8 @@ function face(c, k, s, R, { look, mood, blink }) {
   const my = R * 0.36;
   c.save(); c.translate(0, my); c.lineWidth = s * 0.02; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = k.ink;
   const mw = R * 0.24;
-  if (mood === 'amazed') { c.beginPath(); c.ellipse(0, R * 0.04, mw * 0.55, mw * 0.72, 0, 0, 7); c.fillStyle = '#6B2A22'; c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, R * 0.12, mw * 0.32, mw * 0.2, 0, 0, 7); c.fillStyle = '#FF8F8F'; c.fill(); }
+  if (sing > 0.04) { const h = mw * (0.16 + 0.72 * sing), w = mw * (0.82 - 0.12 * sing); c.beginPath(); c.ellipse(0, R * 0.06, w, h, 0, 0, 7); c.fillStyle = '#6B2A22'; c.fill(); c.stroke(); c.save(); c.clip(); c.beginPath(); c.ellipse(0, R * 0.06 + h * 0.85, w * 0.8, h * 0.6, 0, 0, 7); c.fillStyle = '#FF8F8F'; c.fill(); c.restore(); }
+  else if (mood === 'amazed') { c.beginPath(); c.ellipse(0, R * 0.04, mw * 0.55, mw * 0.72, 0, 0, 7); c.fillStyle = '#6B2A22'; c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, R * 0.12, mw * 0.32, mw * 0.2, 0, 0, 7); c.fillStyle = '#FF8F8F'; c.fill(); }
   else if (mood === 'scared') { c.beginPath(); c.moveTo(-mw * 0.7, R * 0.05); c.quadraticCurveTo(-mw * 0.3, -R * 0.06, 0, R * 0.03); c.quadraticCurveTo(mw * 0.3, -R * 0.06, mw * 0.7, R * 0.05); c.stroke(); }
   else if (mood === 'puzzled') { c.beginPath(); c.moveTo(-mw * 0.7, R * 0.05); c.quadraticCurveTo(-mw * 0.1, -R * 0.03, mw * 0.7, R * 0.0); c.stroke(); }
   else if (mood === 'sleepy') { c.beginPath(); c.ellipse(0, R * 0.04, mw * 0.3, mw * 0.24, 0, 0, 7); c.fillStyle = '#6B2A22'; c.fill(); c.stroke(); }

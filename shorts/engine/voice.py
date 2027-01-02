@@ -106,6 +106,10 @@ def main():
     video = json.loads((folder / "video.json").read_text())
     build = folder / "build"
     build.mkdir(exist_ok=True)
+    if "song" in video:  # sung, not spoken
+        from sing import make
+        kokoro = Kokoro(str(MODELS / "kokoro-timed.onnx"), str(MODELS / "voices-v1.0.bin"))
+        return make(video, build, kokoro, parse, polish)
     if not video["beats"]:  # a loop or a silent cartoon: "seconds" in video.json says how long
         total = float(video["seconds"])
         sf.write(build / "voice.wav", np.zeros(int(total * RATE), np.float32), RATE, subtype="PCM_24")

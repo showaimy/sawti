@@ -40,9 +40,24 @@ def norm(text):
     return text.split()
 
 
+def in_tune(build, notes):
+    """The sung voice against its notes, and its level against the band."""
+    import pyworld
+    v, rate = sf.read(build / "voice.wav")
+    b, _ = sf.read(build / "band.wav")
+    f0, t = pyworld.harvest(resample_poly(v, 1, 2), rate // 2, f0_floor=90, f0_ceil=900, frame_period=5.0)
+    off = []
+    for n in notes:
+        on = (t > n["t"] + min(0.1, n["d"] * 0.3)) & (t < n["t"] + n["d"] * 0.75) & (f0 > 0)
+        off.append(abs(69 + 12 * np.log2(np.median(f0[on]) / 440) - n["midi"]) if on.sum() > 2 else 9)
+    ok, loud = np.mean(np.array(off) < 0.5), 20 * np.log10(np.sqrt((v**2).mean()) / np.sqrt((b**2).mean()))
+    print(f"sung: {ok:.0%} of {len(notes)} notes in tune, the voice {loud:+.1f} dB against the band")
+    return ok >= 0.9 and loud > -6
+
+
 def main():
     build = Path(sys.argv[1]).resolve() / "build"
-    if not json.loads((build / "timing.json").read_text())["beats"]:
+    if not json.loads((build / "timing.json").read_text(encoding="utf-8"))["beats"]:
         return print("nothing is said")
     folder = MODELS / NAME
     if not folder.exists():
@@ -51,7 +66,7 @@ def main():
     asr = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=str(folder / "base.en-encoder.int8.onnx"), decoder=str(folder / "base.en-decoder.int8.onnx"), tokens=str(folder / "base.en-tokens.txt"), num_threads=4)
     x, rate = sf.read(build / "audio.wav", always_2d=True)
     x = resample_poly(x.mean(1), 16000, rate).astype(np.float32)
-    beats = json.loads((build / "timing.json").read_text())["beats"]
+    beats = json.loads((build / "timing.json").read_text(encoding="utf-8"))["beats"]
     # Whisper takes 30 s at a time: cut in the pauses between lines
     said, heard, group = [], [], []
     for i, b in enumerate(beats):
@@ -70,7 +85,10 @@ def main():
     print(f"heard: {ok:.0%} of {len(said)} words understood in the final mix")
     for tag, a, b, c, d in m.get_opcodes():
         if tag != "equal":
-            print(f"   script '{' '.join(said[a:b])}' -> heard '{' '.join(heard[c:d])}'")
+            print(f"   script '{' '.join(said[a:b])}' -> heard '{' '.join(heard[c:d])}'"[:200])
+    song = json.loads((build / "timing.json").read_text(encoding="utf-8")).get("song")
+    if song:  # the listener was made for speech and hears little of a melody, so here it only informs
+        sys.exit(0 if in_tune(build, song["notes"]) else 1)
     sys.exit(0 if ok >= 0.85 else 1)
 
 

@@ -1,0 +1,19 @@
+{
+  "id": "macdonald-cow",
+  "kind": "song",
+  "look": "cutaway",
+  "beats": [],
+  "song": {
+    "tune": "old-macdonald", "bpm": 132, "do": 63, "lead": 1, "tail": 2,
+    "lines": [
+      "Old Mac-Don-ald had a farm,",
+      "E I E I O!",
+      "And on that farm he had a cow,",
+      "E I E I O!",
+      "With a moo moo here and a moo moo there,",
+      "Here a moo, there a moo, ev-ery-where a moo moo!",
+      "Old Mac-Don-ald had a farm,",
+      "E I E I O!"
+    ]
+  }
+}

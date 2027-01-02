@@ -1,0 +1,17 @@
+{
+  "id": "abc-song",
+  "kind": "song",
+  "look": "grainy",
+  "beats": [],
+  "song": {
+    "tune": "abc", "bpm": 112, "do": 65, "lead": 1, "tail": 2,
+    "lines": [
+      "A B C D E F G,",
+      "H I J K L M N O P,",
+      "Q R S, T U V,",
+      "[[W|dou-ble you]] X, Y and Z!",
+      "Now I know my [[ABCs|ay bee seas]],",
+      "next time won't you sing with me?"
+    ]
+  }
+}
