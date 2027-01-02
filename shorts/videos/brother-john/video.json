@@ -1,0 +1,19 @@
+{
+  "id": "brother-john",
+  "kind": "song",
+  "look": "linocut",
+  "beats": [],
+  "song": {
+    "tune": "are-you-sleeping", "bpm": 132, "do": 62, "lead": 1, "tail": 2,
+    "lines": [
+      "Are you sleep-ing, are you sleep-ing,",
+      "Bro-ther John? Bro-ther John?",
+      "Morn-ing bells are ring-ing, morn-ing bells are ring-ing,",
+      "Ding, ding, dong! Ding, ding, dong!",
+      "Are you sleep-ing, are you sleep-ing,",
+      "Lit-tle Inch? Lit-tle Inch?",
+      "Morn-ing bells are ring-ing, morn-ing bells are ring-ing,",
+      "Ding, ding, dong! Ding, ding, dong!"
+    ]
+  }
+}
