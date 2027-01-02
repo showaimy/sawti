@@ -1,4 +1,4 @@
-// Finished videos YouTube has not taken yet, and how many more uploads it takes now. It refuses more than about a dozen in 24 hours
+// Finished videos YouTube has not taken yet, and how many more uploads it takes now. It refuses more than about ten a day
 // ("The user has exceeded the number of videos they may upload"), and a refused video stays behind until its publish.json changes.
 // usage: node engine/waiting.mjs [--retry]   --retry gives as many as fit now a new publishing time: commit and push that to upload them
 import { execFileSync } from 'node:child_process';
@@ -6,11 +6,12 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { free } from './slots.mjs';
 
-export const A_DAY = 12; // 2 January 2027: the 12th in 24 hours went up, the 13th was refused
+export const A_DAY = 10; // on 1 January 2027, a day that ends at midnight in California, ten went up and the eleventh was refused
+const day = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 const HOUR = 3600e3, BUSY = { flat: 1, blender: 5 }; // hours a pushed video may still be rendering
 
-/** How many uploads YouTube still takes: those of the last 24 hours and those on their way count. */
-export const room = (uploads, now, busy = 0) => Math.max(0, A_DAY - busy - uploads.filter((t) => now - new Date(t) < 24 * HOUR).length);
+/** How many uploads YouTube still takes: those of its day so far and those on their way count. */
+export const room = (uploads, now, busy = 0) => Math.max(0, A_DAY - busy - uploads.filter((t) => day(t) === day(now)).length);
 
 /** Times for the waiting videos, oldest first, so that none has the look of the two before or after it. */
 export function fit(waiting, others, slots, count) {

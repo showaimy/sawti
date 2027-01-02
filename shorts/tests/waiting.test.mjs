@@ -4,9 +4,9 @@ import { A_DAY, again, fit, room } from '../engine/waiting.mjs';
 
 const now = new Date('2027-01-02T13:00:00Z'), ago = (h) => new Date(now - h * 3600e3).toISOString();
 
-test('counts only the uploads of the last 24 hours, and the ones on their way', () => {
+test('counts only the uploads since midnight in California, and the ones on their way', () => {
   assert.equal(room([], now), A_DAY);
-  assert.equal(room([ago(1), ago(23), ago(25)], now), A_DAY - 2);
+  assert.equal(room([ago(1), ago(4.9), ago(5.1), ago(23)], now), A_DAY - 2);
   assert.equal(room([ago(1)], now, 3), A_DAY - 4);
   assert.equal(room(Array(20).fill(ago(2)), now), 0);
 });

@@ -156,7 +156,7 @@ If the sandbox cannot download the voice model or Blender, do not publish blind:
 
 A push only renders the videos whose `publish.json` it adds or changes, so to retry a video, change its `publish.json` (a new `publishAt` will do).
 
-**YouTube takes about 12 uploads in 24 hours** and refuses the rest ("exceeded the number of videos they may upload"). Refused videos are finished and come first: when `node engine/kinds.mjs 2` starts with "first: YouTube refused", run `node engine/waiting.mjs --retry` (it gives as many as fit a new time), commit and push those, and only then make as many new videos as `engine/kinds.mjs` lists. If it says to make none, make none: a finished video that cannot go up helps nobody. Never retry by hand when there is no room.
+**YouTube takes 10 uploads a day, from midnight to midnight in California (08:00 UTC in winter)**, and refuses the rest ("exceeded the number of videos they may upload"). Refused videos are finished and come first: when `node engine/kinds.mjs 2` starts with "first: YouTube refused", run `node engine/waiting.mjs --retry` (it gives as many as fit a new time), commit and push those, and only then make as many new videos as `engine/kinds.mjs` lists. If it says to make none, make none: a finished video that cannot go up helps nobody. Never retry by hand when there is no room.
 
 Look at the latest "Publish Shorts" runs and at every folder with a `publish.json` but no `published.json`. If one failed, fix that first; it counts as one of the run's videos. If more than 6 are waiting, make none and say so.
 
